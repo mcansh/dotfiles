@@ -3,11 +3,11 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import shlex
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 
 def managed_skills(repo):
@@ -110,7 +110,7 @@ def update_skills(repo, managed, names):
             "DISABLE_TELEMETRY=1", "skills", "update", "--global", "--yes",
         ])
         invocation = f'exec /usr/bin/env -i PATH={node_path}"$PATH" {arguments}'
-        subprocess.run(["npx", "--yes", "--package=skills@1.9.0", "-c", invocation], cwd=home, check=True)
+        subprocess.run(["npx", "--yes", "--package=skills@latest", "-c", invocation], cwd=home, check=True)
 
         updated = json.loads(staged_lock.read_text())["skills"]
         if updated.keys() != staged_entries.keys():
