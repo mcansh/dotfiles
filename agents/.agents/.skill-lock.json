@@ -318,10 +318,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/skills.git",
       "skillPath": "skills/cloudflare/SKILL.md",
-      "skillFolderHash": "4b5c0f2626911f5f97bacfaec57832337941ad54",
+      "skillFolderHash": "d2eb3d50d7472b8c295a125602d1e41d51dd831f",
       "installedAt": "2026-08-05T21:33:38.720Z",
-      "updatedAt": "2026-12-03T17:38:46.194Z",
-      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0"
+      "updatedAt": "2026-12-08T16:08:40.599Z",
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939"
     },
     "cloudflare-email-service": {
       "source": "cloudflare/skills",
