@@ -1,0 +1,4 @@
+{
+  "name": "fuzz",
+  "description": "Fuzz React Doctor rules for crashes, slowness, false positives, and mutation-sensitive diagnostics with @react-doctor/fuzz. Use after rule tests pass, when investigating a fuzz finding, or whenever an eval, review, or user report confirms a new false positive."
+}

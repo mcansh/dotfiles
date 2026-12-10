@@ -1,0 +1,4 @@
+{
+  "name": "update-deps",
+  "description": "Audit and update npm/Bun dependencies with supply chain integrity checks — verifies maintainers, publish age, tarball diffs, and provenance before bumping. Defers risky packages to ~/.supply-chain/notes/."
+}

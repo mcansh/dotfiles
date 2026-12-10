@@ -1835,6 +1835,146 @@
       "skillFolderHash": "db058a4cd8fec3db1b787d3f107aa0a831c0c7f8",
       "installedAt": "2026-12-10T16:13:38.937Z",
       "updatedAt": "2026-12-10T16:13:38.937Z"
+    },
+    "release-plannotator": {
+      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "installedAt": "2026-12-10T16:39:53.440Z",
+      "skillFolderHash": "220c12c01b05f65fc3a26c24978bd330481a04b891b38839a90dfb15c4dfe0ca",
+      "skillPath": ".agents/skills/release/SKILL.md",
+      "source": "backnotprop/plannotator",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
+      "updatedAt": "2026-12-10T16:39:53.440Z"
+    },
+    "review-renovate": {
+      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "installedAt": "2026-12-10T16:39:53.444Z",
+      "skillFolderHash": "80eafd5aa1b01496e55841d456d7f68a2532e3db0d1da8e339f890586e93cab4",
+      "skillPath": ".agents/skills/review-renovate/SKILL.md",
+      "source": "backnotprop/plannotator",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
+      "updatedAt": "2026-12-10T16:39:53.444Z"
+    },
+    "update-deps": {
+      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "installedAt": "2026-12-10T16:39:53.446Z",
+      "skillFolderHash": "87e51f47dbd1973f97d197afdf2bbf76121a725baeb381afeec57637e08812c4",
+      "skillPath": ".agents/skills/update-deps/SKILL.md",
+      "source": "backnotprop/plannotator",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/backnotprop/plannotator.git",
+      "updatedAt": "2026-12-10T16:39:53.446Z"
+    },
+    "benchmark-fp-fn-audit": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.253Z",
+      "skillFolderHash": "cae8fbc08b1ba259b1380fa905105ddfa211a7a1535537d7e01c145455782d27",
+      "skillPath": ".agents/skills/benchmark-fp-fn-audit/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.253Z"
+    },
+    "deslop": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.257Z",
+      "skillFolderHash": "5011a91fa02212e159b1c87806738e0b415e0c079e8e85723fabfc5ec3a9f1fd",
+      "skillPath": ".agents/skills/deslop/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.257Z"
+    },
+    "find-similar-functions": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.259Z",
+      "skillFolderHash": "0d2b1bd83aaed775f7e01715ad3679120317778014f075b73d36e96b419dc404",
+      "skillPath": ".agents/skills/find-similar-functions/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.259Z"
+    },
+    "fuzz": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.262Z",
+      "skillFolderHash": "48762fb798c62f5111c7857e28744aa51a9bb18adac5d5e1a818bd96231555ab",
+      "skillPath": ".agents/skills/fuzz/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.262Z"
+    },
+    "product-thinking": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.265Z",
+      "skillFolderHash": "f9fd97b81e1fa2144f278969d625a81a75b3fca7186364b7d9dc38e340f88371",
+      "skillPath": ".agents/skills/product-thinking/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.265Z"
+    },
+    "rde-eval": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.268Z",
+      "skillFolderHash": "b6a1b003c4efcf8437ec3f43ed4d27c184be6267acf4393b3624aa054b6cb26b",
+      "skillPath": ".agents/skills/rde-eval/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.268Z"
+    },
+    "rule-research": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.270Z",
+      "skillFolderHash": "d9ea833d901b6c70b4e0b61e551dfd8ad2379e1da54d2d98e8e4b6bd1541bf94",
+      "skillPath": ".agents/skills/rule-research/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.270Z"
+    },
+    "rule-validate": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.272Z",
+      "skillFolderHash": "f27159585147360f2b45b8562460e7be718071b5cc0591ed2d8f480ad66a18a7",
+      "skillPath": ".agents/skills/rule-validate/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.272Z"
+    },
+    "rule-writing": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.274Z",
+      "skillFolderHash": "d72d0e06d34046fbc1af8355856f419ff93fa284d75610d1a1051c30ed8a4179",
+      "skillPath": ".agents/skills/rule-writing/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.274Z"
+    },
+    "run-parity": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.277Z",
+      "skillFolderHash": "a49bfcb74224e63b52d4230e022db31aaaa5281d8a93b53f9c8789fe990be2d8",
+      "skillPath": ".agents/skills/run-parity/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.277Z"
+    },
+    "ship": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-12-10T16:40:49.280Z",
+      "skillFolderHash": "03808c5809dce025bd8681fbe0afe491fb968f28b572b07b03169a4d5fdbc96a",
+      "skillPath": ".agents/skills/ship/SKILL.md",
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "updatedAt": "2026-12-10T16:40:49.280Z"
     }
   },
   "dismissed": {

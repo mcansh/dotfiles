@@ -108,6 +108,11 @@
       "source": "agents/.agents/skills/before-and-after"
     },
     {
+      "name": "benchmark-fp-fn-audit",
+      "description": "Audit React Doctor against ReactBench or similar diagnostic benchmark corpora for confirmed false positives, false negatives, taxonomy gaps, and verifier artifacts. Use when analyzing rd.log, rd-before.json, rd-after.json, model.patch, result.json, reward/test logs, rule distributions, or when asked to perform a second adversarial pass over React Doctor benchmark findings.",
+      "source": "agents/.agents/skills/benchmark-fp-fn-audit"
+    },
+    {
       "name": "better-result-adopt",
       "description": "Adopt better-result in an existing TypeScript codebase. Use when replacing try/catch, Promise rejection handling, null sentinels, or thrown domain exceptions with typed Result workflows.",
       "source": "agents/.agents/skills/better-result-adopt"
@@ -353,6 +358,11 @@
       "source": "agents/.agents/skills/design-control-loop"
     },
     {
+      "name": "deslop",
+      "description": "Simplify and refine recently modified code while preserving functionality. Use when asked to \"deslop\", \"clean up code\", \"simplify code\", or after making changes that could benefit from refinement.",
+      "source": "agents/.agents/skills/deslop"
+    },
+    {
       "name": "diagnosing-bugs",
       "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
       "source": "agents/.agents/skills/diagnosing-bugs"
@@ -408,6 +418,11 @@
       "source": "agents/.agents/skills/find-animation-opportunities"
     },
     {
+      "name": "find-similar-functions",
+      "description": "Use truffler to find similar or pre-existing JavaScript/TypeScript symbols before implementing new code, especially helpers, utilities, parsers, formatters, scanners, fuzzy matchers, and other reusable functions. Agents should use this skill whenever they are about to add or refactor functionality in a JS/TS repository and need to avoid duplicating existing code, even if the user does not explicitly mention deduplication.",
+      "source": "agents/.agents/skills/find-similar-functions"
+    },
+    {
       "name": "find-skills",
       "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
       "source": "agents/.agents/skills/find-skills"
@@ -451,6 +466,11 @@
       "name": "frontend-ui-engineering",
       "description": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.",
       "source": "agents/.agents/skills/frontend-ui-engineering"
+    },
+    {
+      "name": "fuzz",
+      "description": "Fuzz React Doctor rules for crashes, slowness, false positives, and mutation-sensitive diagnostics with @react-doctor/fuzz. Use after rule tests pass, when investigating a fuzz finding, or whenever an eval, review, or user report confirms a new false positive.",
+      "source": "agents/.agents/skills/fuzz"
     },
     {
       "name": "gateway-workers",
@@ -773,6 +793,11 @@
       "source": "agents/.agents/skills/prd-to-plan"
     },
     {
+      "name": "product-thinking",
+      "description": "Think like a product manager before changing React Doctor's public surface — CLI commands/flags, the 0–100 score, config (doctor.config.*), the JSON report schema, package APIs (inspect()/diagnose()), the GitHub Action, the website, and the canonical prompts. A step-by-step runbook for a user-facing change — locate the surface, search for a reuse candidate, wire one telemetry metric, add the compatibility artifacts (changeset / schemaVersion / action tag), update docs, and record a kill metric. Not for lint rules, which have their own pipeline. Also runs when the user types `/product-thinking`.",
+      "source": "agents/.agents/skills/product-thinking"
+    },
+    {
       "name": "programmable-flow-protection",
       "description": "Write, verify, test, debug, review, or deploy Cloudflare Programmable Flow Protection (PFP) programs, C compiled to eBPF that passes or drops UDP packets for Magic Transit. Use for `cf_ebpf_main`, pfp-tools, pfp-verifier errors, PCAP debugging, PFP rules, state, challenges, and parameter maps, and for custom UDP protocols, such as gaming or VoIP, that must survive spoofed floods.",
       "source": "agents/.agents/skills/programmable-flow-protection"
@@ -798,6 +823,11 @@
       "source": "agents/.agents/skills/quality-scan"
     },
     {
+      "name": "rde-eval",
+      "description": "Run a targeted local React Doctor Evals loop against an uncommitted rule change. Use after focused rule tests pass, while inspecting real open-source hits, or when rule-validate needs local false-positive evidence before pull request parity.",
+      "source": "agents/.agents/skills/rde-eval"
+    },
+    {
       "name": "react-doctor",
       "description": "Use when finishing a feature, fixing a bug, before committing React code, or when the user wants to improve code quality or clean up a codebase. Checks for score regression. Covers lint, dead code, accessibility, bundle size, architecture diagnostics.",
       "source": "agents/.agents/skills/react-doctor"
@@ -816,6 +846,11 @@
       "name": "refactoring-safely",
       "description": "Use when refactoring code - tracks the refactor in task docs and preserves behavior through small verified changes",
       "source": "agents/.agents/skills/refactoring-safely"
+    },
+    {
+      "name": "release-plannotator",
+      "description": "Prepare and execute a Plannotator release — draft release notes with full contributor credit, bump versions across all package files, build in dependency order, and kick off the tag-driven release pipeline. Use this skill whenever the user mentions preparing a release, bumping versions, writing release notes, tagging a release, or publishing. Also trigger when the user says things like \"let's ship\", \"prep a release\", \"what's changed since last release\", or \"time to cut a new version\".",
+      "source": "agents/.agents/skills/release-plannotator"
     },
     {
       "name": "remix",
@@ -863,6 +898,11 @@
       "source": "agents/.agents/skills/review-pr"
     },
     {
+      "name": "review-renovate",
+      "description": "Review Renovate bot PRs that update GitHub Actions dependencies. Verifies supply chain integrity by checking pinned commit SHAs against upstream tagged releases, reviews changelogs for breaking changes, and confirms compatibility with existing workflow configurations. Use when a Renovate PR updates GitHub Actions in .github/workflows/.",
+      "source": "agents/.agents/skills/review-renovate"
+    },
+    {
       "name": "root-cause-tracing",
       "description": "Use when errors occur deep in execution - traces bugs backward through call stack to find original trigger, not just symptom",
       "source": "agents/.agents/skills/root-cause-tracing"
@@ -871,6 +911,26 @@
       "name": "rpi",
       "description": "Only use when the user explicitly invokes this skill by name.",
       "source": "agents/.agents/skills/rpi"
+    },
+    {
+      "name": "rule-research",
+      "description": "Define a precise React Doctor rule contract before implementation. Use when validating a rule idea, collecting official or open-source evidence, identifying false-positive traps, choosing detector precision, or setting first-version boundaries.",
+      "source": "agents/.agents/skills/rule-research"
+    },
+    {
+      "name": "rule-validate",
+      "description": "Validate an implemented React Doctor rule before merge. Use after focused tests pass to review detector correctness, inspect open-source hits, run pull request parity, add regression coverage, prepare a changeset, write pull request copy, or address review findings.",
+      "source": "agents/.agents/skills/rule-validate"
+    },
+    {
+      "name": "rule-writing",
+      "description": "Implement React Doctor rules from a validated contract. Use when writing oxlint rules, planning syntax or control-flow detection, designing adversarial tests, reusing syntax tree utilities, or updating rule registration.",
+      "source": "agents/.agents/skills/rule-writing"
+    },
+    {
+      "name": "run-parity",
+      "description": "Compare React Doctor diagnostics for a GitHub pull request (PR) with Vercel Sandbox. Use when asked to run parity, check a PR for diagnostic regressions, compare a PR with its base, or report added and removed diagnostics.",
+      "source": "agents/.agents/skills/run-parity"
     },
     {
       "name": "safe-refactor",
@@ -926,6 +986,11 @@
       "name": "setup-ts-deep-modules",
       "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
       "source": "agents/.agents/skills/setup-ts-deep-modules"
+    },
+    {
+      "name": "ship",
+      "description": "Take the current branch from done-coding to merge-ready in one pass — review the diff against AGENTS.md, deslop, commit and push, open a PR using rule-validate's PR copy, then monitor checks and reviews until mergeable. Use when the user types `/ship` or asks to ship, finalize, or land the current branch.",
+      "source": "agents/.agents/skills/ship"
     },
     {
       "name": "shipping-and-launch",
@@ -1086,6 +1151,11 @@
       "name": "ultracave",
       "description": "Caveman at maximum compression: fragments, one word when one word is enough, each fact once. Invoke only with /ultracave or /caveman ultra. Stays on until \"stop caveman\" or \"normal mode\".",
       "source": "agents/.agents/skills/ultracave"
+    },
+    {
+      "name": "update-deps",
+      "description": "Audit and update npm/Bun dependencies with supply chain integrity checks — verifies maintainers, publish age, tarball diffs, and provenance before bumping. Defers risky packages to ~/.supply-chain/notes/.",
+      "source": "agents/.agents/skills/update-deps"
     },
     {
       "name": "update-pr",

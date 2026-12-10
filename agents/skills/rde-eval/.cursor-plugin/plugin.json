@@ -1,0 +1,4 @@
+{
+  "name": "rde-eval",
+  "description": "Run a targeted local React Doctor Evals loop against an uncommitted rule change. Use after focused rule tests pass, while inspecting real open-source hits, or when rule-validate needs local false-positive evidence before pull request parity."
+}

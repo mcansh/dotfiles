@@ -1,0 +1,4 @@
+{
+  "name": "rule-writing",
+  "description": "Implement React Doctor rules from a validated contract. Use when writing oxlint rules, planning syntax or control-flow detection, designing adversarial tests, reusing syntax tree utilities, or updating rule registration."
+}

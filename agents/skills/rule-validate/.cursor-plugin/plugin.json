@@ -1,0 +1,4 @@
+{
+  "name": "rule-validate",
+  "description": "Validate an implemented React Doctor rule before merge. Use after focused tests pass to review detector correctness, inspect open-source hits, run pull request parity, add regression coverage, prepare a changeset, write pull request copy, or address review findings."
+}

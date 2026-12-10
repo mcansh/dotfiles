@@ -1,0 +1,4 @@
+{
+  "name": "rule-research",
+  "description": "Define a precise React Doctor rule contract before implementation. Use when validating a rule idea, collecting official or open-source evidence, identifying false-positive traps, choosing detector precision, or setting first-version boundaries."
+}

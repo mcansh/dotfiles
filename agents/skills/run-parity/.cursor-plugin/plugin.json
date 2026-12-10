@@ -1,0 +1,4 @@
+{
+  "name": "run-parity",
+  "description": "Compare React Doctor diagnostics for a GitHub pull request (PR) with Vercel Sandbox. Use when asked to run parity, check a PR for diagnostic regressions, compare a PR with its base, or report added and removed diagnostics."
+}
