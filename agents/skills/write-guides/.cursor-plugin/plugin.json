@@ -1,0 +1,4 @@
+{
+  "name": "write-guides",
+  "description": "Write, rewrite, or audit Remix guide chapters in the voice of docs/site/app/actions/guides/chapters/01-start-here.md. Use when drafting app guides, revising generated-sounding prose, tightening guide examples, preserving doc anchors, or reviewing Markdown chapters under docs/site/app/actions/guides/chapters/."
+}

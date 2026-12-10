@@ -1,0 +1,4 @@
+{
+  "name": "make-decision-doc",
+  "description": "Add a numbered decision document under `decisions/` to capture a non-obvious architectural choice. Use when the user asks for a decision doc, ADR, design rationale, or wants to record why we picked one approach over alternatives."
+}

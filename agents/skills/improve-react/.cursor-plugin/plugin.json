@@ -1,0 +1,4 @@
+{
+  "name": "improve-react",
+  "description": "Survey a whole React codebase as a senior React engineer, using React Doctor's scan as evidence, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the React code\", \"audit this codebase\", \"make this app faster / more robust\", or wants a roadmap of fixes rather than a review of a single diff. For a regression check or a fix-it-now pass, use the `react-doctor` skill instead."
+}

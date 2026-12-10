@@ -1,0 +1,4 @@
+{
+  "name": "migrate-better-result-3",
+  "description": "Migrate a TypeScript codebase from better-result 2.x to 3.0. Use when upgrading better-result across the TaggedError syntax, removed Result serialization helpers, recovery inference, matching, or retry APIs."
+}

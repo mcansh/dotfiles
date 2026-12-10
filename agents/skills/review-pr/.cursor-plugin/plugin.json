@@ -1,0 +1,4 @@
+{
+  "name": "review-pr",
+  "description": "Review Remix pull requests from a local development checkout. Use when asked to review a PR, inspect a pull request diff, or produce a thorough reviewer-style assessment."
+}

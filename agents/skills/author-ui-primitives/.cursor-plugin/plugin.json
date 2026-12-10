@@ -1,0 +1,4 @@
+{
+  "name": "author-ui-primitives",
+  "description": "Build idiomatic headless primitives in `packages/ui` for Remix. Use when authoring or revising accessible UI behavior, required structural styles, public primitive events, or shared primitive utilities under `packages/ui/src`."
+}

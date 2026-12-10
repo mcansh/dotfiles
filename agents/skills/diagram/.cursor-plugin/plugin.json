@@ -1,0 +1,4 @@
+{
+  "name": "diagram",
+  "description": "Design, create, or revise structured diagrams (.diagram.json) rendered to SVG with @plannotator/diagrams—choosing layouts, visual hierarchy, embedded media, clickable parts, source references, and pinned-feedback revisions."
+}

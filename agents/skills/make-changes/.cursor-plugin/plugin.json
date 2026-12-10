@@ -1,0 +1,4 @@
+{
+  "name": "make-changes",
+  "description": "Create or update Remix repo change files under `packages/*/.changes`. Use when a user asks for release notes, changes, a missing changelog entry, a prerelease note, or an update to existing unpublished release notes."
+}

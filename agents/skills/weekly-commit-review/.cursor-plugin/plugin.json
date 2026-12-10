@@ -1,0 +1,4 @@
+{
+  "name": "weekly-commit-review",
+  "description": "Use when asked to review the past week's commits across one or more GitHub repos and fix real bugs."
+}

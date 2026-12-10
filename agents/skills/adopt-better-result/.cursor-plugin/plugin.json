@@ -1,0 +1,4 @@
+{
+  "name": "adopt-better-result",
+  "description": "Adopt better-result in an existing TypeScript codebase. Use for a repository-wide error-handling audit and proposal, or for implementing a named vertical slice with TaggedError and Result."
+}

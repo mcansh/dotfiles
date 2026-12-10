@@ -1,0 +1,4 @@
+{
+  "name": "remix",
+  "description": "Builds, reviews, and refactors Remix 3 apps using the remix package and remix/* imports. Use for application structure, routing, middleware, data, auth, UI, browser interaction, and tests; not for implementing Remix framework packages."
+}

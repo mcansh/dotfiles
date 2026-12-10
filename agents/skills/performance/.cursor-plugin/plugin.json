@@ -1,0 +1,4 @@
+{
+  "name": "performance",
+  "description": "Diagnose React runtime performance with React Doctor traces, live render outlines, Long Animation Frames, interaction timing, and component render evidence. Use when invoked as `/performance` for a slow interaction, unexpected re-renders, or a measured before-and-after comparison."
+}

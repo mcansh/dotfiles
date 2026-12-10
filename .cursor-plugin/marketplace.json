@@ -8,9 +8,24 @@
   },
   "plugins": [
     {
+      "name": "accessibility-engineering",
+      "description": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.",
+      "source": "agents/.agents/skills/accessibility-engineering"
+    },
+    {
       "name": "add-diagnostic",
       "description": "Add a new diagnostic code following the defineDiagnostics() conventions from nostics",
       "source": "agents/.agents/skills/add-diagnostic"
+    },
+    {
+      "name": "add-package",
+      "description": "Create or align a package in the Remix monorepo to match existing package conventions. Use when adding a brand new package under packages/, or when fixing an existing package's structure, test setup, TypeScript/build config, code style, and README layout to match the rest of Remix 3.",
+      "source": "agents/.agents/skills/add-package"
+    },
+    {
+      "name": "adopt-better-result",
+      "description": "Adopt better-result in an existing TypeScript codebase. Use for a repository-wide error-handling audit and proposal, or for implementing a named vertical slice with TaggedError and Result.",
+      "source": "agents/.agents/skills/adopt-better-result"
     },
     {
       "name": "agents-sdk",
@@ -23,6 +38,21 @@
       "source": "agents/.agents/skills/analyzing-test-effectiveness"
     },
     {
+      "name": "animate",
+      "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
+      "source": "agents/.agents/skills/animate"
+    },
+    {
+      "name": "animate-expo",
+      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+      "source": "agents/.agents/skills/animate-expo"
+    },
+    {
+      "name": "animation-performance",
+      "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
+      "source": "agents/.agents/skills/animation-performance"
+    },
+    {
       "name": "animation-vocabulary",
       "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
       "source": "agents/.agents/skills/animation-vocabulary"
@@ -33,14 +63,44 @@
       "source": "agents/.agents/skills/api-and-interface-design"
     },
     {
+      "name": "apple-design",
+      "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
+      "source": "agents/.agents/skills/apple-design"
+    },
+    {
+      "name": "artifacts",
+      "description": "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.",
+      "source": "agents/.agents/skills/artifacts"
+    },
+    {
+      "name": "ask-emil",
+      "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+      "source": "agents/.agents/skills/ask-emil"
+    },
+    {
       "name": "ask-matt",
       "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
       "source": "agents/.agents/skills/ask-matt"
     },
     {
+      "name": "ask-sonner",
+      "description": "Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode.",
+      "source": "agents/.agents/skills/ask-sonner"
+    },
+    {
       "name": "audit-better-result-dependents",
       "description": "Audit better-result changes or PRs against known Prisma and Better T Stack downstream dependents. Use when working on better-result API/type/runtime changes and the user asks whether a change breaks Prisma dependents, Better T Stack dependents, npm dependents, or PR compatibility.",
       "source": "agents/.agents/skills/audit-better-result-dependents"
+    },
+    {
+      "name": "author-ui-primitives",
+      "description": "Build idiomatic headless primitives in `packages/ui` for Remix. Use when authoring or revising accessible UI behavior, required structural styles, public primitive events, or shared primitive utilities under `packages/ui/src`.",
+      "source": "agents/.agents/skills/author-ui-primitives"
+    },
+    {
+      "name": "basin",
+      "description": "Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.",
+      "source": "agents/.agents/skills/basin"
     },
     {
       "name": "before-and-after",
@@ -63,6 +123,11 @@
       "source": "agents/.agents/skills/brainstorming"
     },
     {
+      "name": "break-ui",
+      "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
+      "source": "agents/.agents/skills/break-ui"
+    },
+    {
       "name": "bro",
       "description": "restate the last message in plain human language, with no jargon.",
       "source": "agents/.agents/skills/bro"
@@ -71,6 +136,11 @@
       "name": "browser-testing-with-devtools",
       "description": "Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser. Use when you need to inspect the DOM, capture console errors, analyze network requests, profile performance, or verify visual output with real runtime data. Requires the chrome-devtools MCP server to be configured.",
       "source": "agents/.agents/skills/browser-testing-with-devtools"
+    },
+    {
+      "name": "build-iterated-agentic-loop",
+      "description": "build a repo-local skill and install a matching iterated coding-agent GitHub Actions workflow, prompt, memory file, and reference templates",
+      "source": "agents/.agents/skills/build-iterated-agentic-loop"
     },
     {
       "name": "building-ai-agent-on-cloudflare",
@@ -88,9 +158,19 @@
       "source": "agents/.agents/skills/building-mcp-server-on-cloudflare"
     },
     {
+      "name": "cavecrew",
+      "description": "When to delegate to `cavecrew-investigator` (locate code), `cavecrew-builder` (1-2 file edit) or `cavecrew-reviewer` (diff review) instead of working inline or using `Explore`. Their output is compressed, so main context lasts longer.",
+      "source": "agents/.agents/skills/cavecrew"
+    },
+    {
       "name": "caveman",
       "description": "Ultra-compressed communication mode. Cuts token usage ~75% by speaking like caveman while keeping full technical accuracy. Supports intensity levels: lite, full (default), ultra, wenyan-lite, wenyan-full, wenyan-ultra. Use when user says \"caveman mode\", \"talk like caveman\", \"use caveman\", \"less tokens\", \"be brief\", or invokes /caveman. Also auto-triggers when token efficiency is requested.",
       "source": "agents/.agents/skills/caveman"
+    },
+    {
+      "name": "caveman-commit",
+      "description": "Write a Conventional Commits message compressed to intent only. Use for \"write a commit\", \"commit message\", /commit or /caveman-commit.",
+      "source": "agents/.agents/skills/caveman-commit"
     },
     {
       "name": "caveman-compress",
@@ -98,14 +178,89 @@
       "source": "agents/.agents/skills/caveman-compress"
     },
     {
+      "name": "caveman-discover",
+      "description": "Find and label every LLM workflow in the repository so Caveman Cloud groups spend by workflow instead of one bucket. Use for \"discover workflows\" or breaking LLM spend down by workflow.",
+      "source": "agents/.agents/skills/caveman-discover"
+    },
+    {
+      "name": "caveman-evidence-review",
+      "description": "Read-only review of Caveman Cloud evidence: cost, Cave Score, workflows, traces, latency, errors, routing, savings. Use when asked what Caveman found or where LLM spend goes.",
+      "source": "agents/.agents/skills/caveman-evidence-review"
+    },
+    {
+      "name": "caveman-explore",
+      "description": "Read-only repository explorer for cold-start orientation, broad cross-file localization, or when a direct search failed. Skip it when the exact file or symbol is already named. Returns path:line citations only; its reads stay out of main context.",
+      "source": "agents/.agents/skills/caveman-explore"
+    },
+    {
+      "name": "caveman-help",
+      "description": "Quick-reference card for the three caveman skills and their commands. Trigger: /caveman-help or \"caveman help\".",
+      "source": "agents/.agents/skills/caveman-help"
+    },
+    {
+      "name": "caveman-learn",
+      "description": "Act on a Caveman learn report - review the ranked token sinks, apply cost-lowering fixes with per-edit consent, and report what those fixes returned. Use when asked to lower an agent's token cost, what caveman has saved, to trim a heavy CLAUDE.md, or to offload re-pasted context into cavemem.",
+      "source": "agents/.agents/skills/caveman-learn"
+    },
+    {
+      "name": "caveman-manage",
+      "description": "Inspect Caveman Cloud's experiment lifecycle and block unsafe execution. Use when asked to start, approve, cancel, promote or roll back a Caveman experiment.",
+      "source": "agents/.agents/skills/caveman-manage"
+    },
+    {
+      "name": "caveman-optimize",
+      "description": "Turn a Caveman optimization observation into an operator-chosen candidate with a paired baseline evaluation. Use when asked to inspect or evaluate a Caveman optimization report. Needs explicit approval.",
+      "source": "agents/.agents/skills/caveman-optimize"
+    },
+    {
+      "name": "caveman-review",
+      "description": "Compressed code review - one line per finding with location, problem and fix. Use for /caveman-review, \"review this PR\", or \"review the diff\".",
+      "source": "agents/.agents/skills/caveman-review"
+    },
+    {
+      "name": "caveman-setup",
+      "description": "Wire a repository through the Caveman Cloud gateway so every LLM request is measured, with no behavior change. Use for \"set up caveman\" or adding LLM spend observability.",
+      "source": "agents/.agents/skills/caveman-setup"
+    },
+    {
+      "name": "caveman-stats",
+      "description": "Show recorded output and cache-read token usage and mode attribution for the current Claude Code session, or locate the host's native usage report. Trigger: /caveman-stats.",
+      "source": "agents/.agents/skills/caveman-stats"
+    },
+    {
+      "name": "cf-cli",
+      "description": "Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.",
+      "source": "agents/.agents/skills/cf-cli"
+    },
+    {
+      "name": "chief-of-staff",
+      "description": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
+      "source": "agents/.agents/skills/chief-of-staff"
+    },
+    {
+      "name": "choreograph",
+      "description": "Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, \"one after another\", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, \"feels mechanical\", \"too much going on\", \"feels slow to open\".",
+      "source": "agents/.agents/skills/choreograph"
+    },
+    {
       "name": "ci-cd-and-automation",
       "description": "Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.",
       "source": "agents/.agents/skills/ci-cd-and-automation"
     },
     {
+      "name": "claude-handoff",
+      "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+      "source": "agents/.agents/skills/claude-handoff"
+    },
+    {
       "name": "cloudflare",
       "description": "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.",
       "source": "agents/.agents/skills/cloudflare"
+    },
+    {
+      "name": "cloudflare-app-bootstrap",
+      "description": "Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.",
+      "source": "agents/.agents/skills/cloudflare-app-bootstrap"
     },
     {
       "name": "cloudflare-email-service",
@@ -148,6 +303,11 @@
       "source": "agents/.agents/skills/compress"
     },
     {
+      "name": "constraint-driven-development",
+      "description": "Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the user on which dimensions matter, supplies sane default thresholds when they have no number in mind, records everything in CONSTRAINTS.md, and watches the diff for a weakened bar — new @ts-ignore or eslint-disable suppressions, skipped or deleted tests, assertions stripped out, unimplemented stubs, thresholds edited down. Use when no quality bar is written down, when the user says \"set up constraints\" or \"define our standards\", when the user wants dimensions they care about — accessibility, web performance, coverage — set up as enforced constraints, when an agent keeps silencing checks or skipping tests to get to green, when you need a coverage or performance threshold and don't know what number to pick, or when an agent writes more code than anyone will read.",
+      "source": "agents/.agents/skills/constraint-driven-development"
+    },
+    {
       "name": "context-engineering",
       "description": "Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.",
       "source": "agents/.agents/skills/context-engineering"
@@ -173,6 +333,11 @@
       "source": "agents/.agents/skills/debugging-with-tools"
     },
     {
+      "name": "deploy-to-vercel",
+      "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+      "source": "agents/.agents/skills/deploy-to-vercel"
+    },
+    {
       "name": "deprecation-and-migration",
       "description": "Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when migrating a database schema in production, such as renaming or dropping a column without downtime (expand/contract). Use when deciding whether to maintain or sunset existing code.",
       "source": "agents/.agents/skills/deprecation-and-migration"
@@ -183,9 +348,19 @@
       "source": "agents/.agents/skills/design-an-interface"
     },
     {
+      "name": "design-control-loop",
+      "description": "interview the user to design an agentic control loop (sensor, controller, actuator under disturbances) tailored to their codebase, then build it as locally-runnable components plus a scheduled coding-agent workflow",
+      "source": "agents/.agents/skills/design-control-loop"
+    },
+    {
       "name": "diagnosing-bugs",
       "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
       "source": "agents/.agents/skills/diagnosing-bugs"
+    },
+    {
+      "name": "diagram",
+      "description": "Design, create, or revise structured diagrams (.diagram.json) rendered to SVG with @plannotator/diagrams—choosing layouts, visual hierarchy, embedded media, clickable parts, source references, and pinned-feedback revisions.",
+      "source": "agents/.agents/skills/diagram"
     },
     {
       "name": "dispatching-parallel-agents",
@@ -228,6 +403,11 @@
       "source": "agents/.agents/skills/executing-plans"
     },
     {
+      "name": "find-animation-opportunities",
+      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
+      "source": "agents/.agents/skills/find-animation-opportunities"
+    },
+    {
       "name": "find-skills",
       "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
       "source": "agents/.agents/skills/find-skills"
@@ -238,9 +418,34 @@
       "source": "agents/.agents/skills/finishing-a-development-branch"
     },
     {
+      "name": "fix-issue",
+      "description": "Fix a reported issue in Remix from a GitHub issue. Use when the user provides a GitHub issue URL and asks to fix a bug, investigate an issue, reproduce a problem, or complete part of a tracking issue. Handles the full workflow: fetching the issue, finding the reproduction, writing a failing test, implementing the fix, and recording merged progress on tracking-issue checklists.",
+      "source": "agents/.agents/skills/fix-issue"
+    },
+    {
+      "name": "fix-layout-shift",
+      "description": "Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates, and shifts that happen after interaction, not just on load. Loads every page on a slow connection with the cache disabled at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video of every fix. Use when asked to find, audit, or fix layout shift, CLS, jumping or jumpy content, janky loading, \"the button moved when I clicked\", or flicker on load. For motion that feels wrong use review-animations; for dropped frames use animation-performance.",
+      "source": "agents/.agents/skills/fix-layout-shift"
+    },
+    {
       "name": "fixing-bugs",
       "description": "Use when encountering a bug - reproduce it, track it in task docs, fix it with a regression test, and verify the result",
       "source": "agents/.agents/skills/fixing-bugs"
+    },
+    {
+      "name": "flagship",
+      "description": "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.",
+      "source": "agents/.agents/skills/flagship"
+    },
+    {
+      "name": "formal-verification",
+      "description": "Formally verify stateful protocols, concurrent async workflows, and state machines in the Remix repository using the pure-TypeScript explicit-state model checker (`scripts/utils/model-checker.ts`) and transition-covering Model-Based Testing (MBT). Use when verifying safety invariants, liveness/deadlock freedom, cancellation/abort interleavings, lock/transaction protocols, or bridging a formal state model to real package tests.",
+      "source": "agents/.agents/skills/formal-verification"
+    },
+    {
+      "name": "frameworks-on-cloudflare",
+      "description": "Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Workers deployment configuration.",
+      "source": "agents/.agents/skills/frameworks-on-cloudflare"
     },
     {
       "name": "frontend-ui-engineering",
@@ -248,9 +453,19 @@
       "source": "agents/.agents/skills/frontend-ui-engineering"
     },
     {
+      "name": "gateway-workers",
+      "description": "Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.",
+      "source": "agents/.agents/skills/gateway-workers"
+    },
+    {
       "name": "generate-demo",
       "description": "Use when completed work needs to be demonstrated — identifies spec changes from a branch, generates realistic demo data, creates a docker-compose environment running the real application with seeded data, and writes a step-by-step DEMO-GUIDE.md for presenting to stakeholders. Use after implementation is complete and you want to show what was built.",
       "source": "agents/.agents/skills/generate-demo"
+    },
+    {
+      "name": "gestures",
+      "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Base UI Drawer, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
+      "source": "agents/.agents/skills/gestures"
     },
     {
       "name": "gh-stack",
@@ -323,9 +538,29 @@
       "source": "agents/.agents/skills/implement-spec"
     },
     {
+      "name": "improve-animations",
+      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+      "source": "agents/.agents/skills/improve-animations"
+    },
+    {
+      "name": "improve-claude-md",
+      "description": "improve a CLAUDE.md file using <important if> blocks to improve instruction adherence",
+      "source": "agents/.agents/skills/improve-claude-md"
+    },
+    {
       "name": "improve-codebase-architecture",
       "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
       "source": "agents/.agents/skills/improve-codebase-architecture"
+    },
+    {
+      "name": "improve-react",
+      "description": "Survey a whole React codebase as a senior React engineer, using React Doctor's scan as evidence, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the React code\", \"audit this codebase\", \"make this app faster / more robust\", or wants a roadmap of fixes rather than a review of a single diff. For a regression check or a fix-it-now pass, use the `react-doctor` skill instead.",
+      "source": "agents/.agents/skills/improve-react"
+    },
+    {
+      "name": "improve-threejs",
+      "description": "Audit and fix Three.js and React Three Fiber apps for frame-loop performance, GPU memory leaks, scene-graph correctness, and visual defects like z-fighting, shadow acne, wrong color space, and broken resize handling. Uses React Doctor as the scanning engine plus a visual rubric checked against rendered output. Use when the user asks to improve, audit, scan, or clean up a Three.js, R3F, react-three-fiber, drei, or WebGL app, or types `/improve-threejs`.",
+      "source": "agents/.agents/skills/improve-threejs"
     },
     {
       "name": "incremental-implementation",
@@ -333,9 +568,34 @@
       "source": "agents/.agents/skills/incremental-implementation"
     },
     {
+      "name": "interrupt-ui",
+      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
+      "source": "agents/.agents/skills/interrupt-ui"
+    },
+    {
       "name": "interview-me",
       "description": "Extracts what the user actually wants instead of what they think they should want. Achieves this through one-question-at-a-time interview until ~95% confidence about the underlying intent. Use when an ask is underspecified (\"build me X\" without \"for whom\" or \"why now\"), when the user explicitly invokes (\"interview me\", \"grill me\", \"are we sure?\", \"stress-test my thinking\"), or when you catch yourself silently filling in ambiguous requirements before any plan, spec, or code exists.",
       "source": "agents/.agents/skills/interview-me"
+    },
+    {
+      "name": "investigate-first",
+      "description": "Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regressions, or investigations needing evidence-ranked hypotheses.",
+      "source": "agents/.agents/skills/investigate-first"
+    },
+    {
+      "name": "k2",
+      "description": "Build and troubleshoot Cloudflare K2 or K2 Streams durable logs. Use for stream setup, producing from Workers or HTTP, configuring retention and inputs, and consuming through subscriptions.",
+      "source": "agents/.agents/skills/k2"
+    },
+    {
+      "name": "lean-build",
+      "description": "Build feature work with high overbuilding risk. Use for new behavior, product slices, or integrations where repository reuse, strict scope, and an explicit stop condition matter.",
+      "source": "agents/.agents/skills/lean-build"
+    },
+    {
+      "name": "learn-taste",
+      "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+      "source": "agents/.agents/skills/learn-taste"
     },
     {
       "name": "loop-me",
@@ -348,14 +608,69 @@
       "source": "agents/.agents/skills/mac-test-vm"
     },
     {
+      "name": "make-changes",
+      "description": "Create or update Remix repo change files under `packages/*/.changes`. Use when a user asks for release notes, changes, a missing changelog entry, a prerelease note, or an update to existing unpublished release notes.",
+      "source": "agents/.agents/skills/make-changes"
+    },
+    {
+      "name": "make-decision-doc",
+      "description": "Add a numbered decision document under `decisions/` to capture a non-obvious architectural choice. Use when the user asks for a decision doc, ADR, design rationale, or wants to record why we picked one approach over alternatives.",
+      "source": "agents/.agents/skills/make-decision-doc"
+    },
+    {
+      "name": "make-demo",
+      "description": "Create or revise demos in the Remix repository. Use when adding a new demo under demos/, updating an existing demo, or reviewing demo code to ensure it showcases Remix packages, strong code hygiene, and production-quality patterns.",
+      "source": "agents/.agents/skills/make-demo"
+    },
+    {
+      "name": "make-pr",
+      "description": "Create Remix GitHub pull requests with clear, reviewer-friendly descriptions. Use when asked to open or prepare a PR, especially when it needs strong context, related links, and feature usage examples. This skill enforces concise PR structure, avoids redundant sections like validation/testing, and creates the PR with gh CLI.",
+      "source": "agents/.agents/skills/make-pr"
+    },
+    {
+      "name": "make-tracking-issue",
+      "description": "Create or revise a GitHub tracking issue for a Remix change, including the target outcome, implementor context, a concise checkbox plan, compatibility concerns, and required gates. Use when the user asks to open, draft, rewrite, or tighten a tracking issue, implementation issue, umbrella issue, or work plan in the Remix repository.",
+      "source": "agents/.agents/skills/make-tracking-issue"
+    },
+    {
       "name": "managing-task-docs",
       "description": "Use for advanced markdown task-doc operations - split work, reprioritize slices, delete finished local task dirs, and keep docs clean",
       "source": "agents/.agents/skills/managing-task-docs"
     },
     {
+      "name": "megacave",
+      "description": "Caveman in Classical Chinese: 文言文 register, far fewer characters, technical terms verbatim. Invoke only with /megacave or /caveman wenyan. Stays on until \"stop caveman\" or \"normal mode\".",
+      "source": "agents/.agents/skills/megacave"
+    },
+    {
+      "name": "migrate-better-result-3",
+      "description": "Migrate a TypeScript codebase from better-result 2.x to 3.0. Use when upgrading better-result across the TaggedError syntax, removed Result serialization helpers, recovery inference, matching, or retry APIs.",
+      "source": "agents/.agents/skills/migrate-better-result-3"
+    },
+    {
       "name": "migrate-to-shoehorn",
       "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
       "source": "agents/.agents/skills/migrate-to-shoehorn"
+    },
+    {
+      "name": "migration",
+      "description": "Implement reversible compatibility-safe transitions. Use for schema, data, API, protocol, configuration, or dependency migrations requiring rollback and preservation proof.",
+      "source": "agents/.agents/skills/migration"
+    },
+    {
+      "name": "mobile-native",
+      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
+      "source": "agents/.agents/skills/mobile-native"
+    },
+    {
+      "name": "narrow-react-prop-types",
+      "description": "narrow React component prop types to match live code paths",
+      "source": "agents/.agents/skills/narrow-react-prop-types"
+    },
+    {
+      "name": "nextjs-on-cloudflare",
+      "description": "Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or deployment, install vinext's upstream skills with `npx skills add cloudflare/vinext` if missing, then read and follow the applicable skill and docs.",
+      "source": "agents/.agents/skills/nextjs-on-cloudflare"
     },
     {
       "name": "nostics",
@@ -378,14 +693,34 @@
       "source": "agents/.agents/skills/opensrc"
     },
     {
+      "name": "perfect-docs",
+      "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.",
+      "source": "agents/.agents/skills/perfect-docs"
+    },
+    {
+      "name": "performance",
+      "description": "Diagnose React runtime performance with React Doctor traces, live render outlines, Long Animation Frames, interaction timing, and component render evidence. Use when invoked as `/performance` for a slow interaction, unexpected re-renders, or a measured before-and-after comparison.",
+      "source": "agents/.agents/skills/performance"
+    },
+    {
       "name": "performance-optimization",
       "description": "Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks. Use when asked why code is slow or how to make it fast, even when the code is pasted inline and the fix looks obvious.",
       "source": "agents/.agents/skills/performance-optimization"
     },
     {
+      "name": "pick-ui-library",
+      "description": "Pick the library for a frontend task from a curated list — primitives, toasts, drawers, command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.",
+      "source": "agents/.agents/skills/pick-ui-library"
+    },
+    {
       "name": "planning-and-task-breakdown",
       "description": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks. Use when a task feels too large to start, when you need to estimate scope, or when parallel work is possible.",
       "source": "agents/.agents/skills/planning-and-task-breakdown"
+    },
+    {
+      "name": "plannotator",
+      "description": "Reference for using Plannotator (its `plannotator` tool when you have one, otherwise the CLI): plan review, code review, annotating files, URLs, folders, and running local apps, annotating the last assistant message, browsing archived plan decisions, exporting or sharing Guided Reviews, and the Plannotator Inbox (messages and questions the person answers later, without blocking you). Invoke when asked to use Plannotator for anything not covered by a more specific plannotator-* skill.",
+      "source": "agents/.agents/skills/plannotator"
     },
     {
       "name": "plannotator-annotate",
@@ -396,6 +731,11 @@
       "name": "plannotator-compound",
       "description": "Analyze a user's Plannotator plan archive to extract denial patterns, feedback taxonomy, evolution over time, and actionable prompt improvements — then produce a polished HTML dashboard report. Falls back to Claude Code ExitPlanMode denial reasons when Plannotator data is unavailable.",
       "source": "agents/.agents/skills/plannotator-compound"
+    },
+    {
+      "name": "plannotator-inbox",
+      "description": "Open the Plannotator Inbox in the browser (starting it if needed), say its address, and learn how to use the Inbox for the rest of the session.",
+      "source": "agents/.agents/skills/plannotator-inbox"
     },
     {
       "name": "plannotator-last",
@@ -433,9 +773,19 @@
       "source": "agents/.agents/skills/prd-to-plan"
     },
     {
+      "name": "programmable-flow-protection",
+      "description": "Write, verify, test, debug, review, or deploy Cloudflare Programmable Flow Protection (PFP) programs, C compiled to eBPF that passes or drops UDP packets for Magic Transit. Use for `cf_ebpf_main`, pfp-tools, pfp-verifier errors, PCAP debugging, PFP rules, state, challenges, and parameter maps, and for custom UDP protocols, such as gaming or VoIP, that must survive spoofed floods.",
+      "source": "agents/.agents/skills/programmable-flow-protection"
+    },
+    {
       "name": "prototype",
       "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
       "source": "agents/.agents/skills/prototype"
+    },
+    {
+      "name": "publish-placeholder-package",
+      "description": "Publish a placeholder npm package at version 0.0.0 so package names are reserved and npm OIDC permissions can be configured before CI publishing. Use when creating a brand-new package that is not ready for full release.",
+      "source": "agents/.agents/skills/publish-placeholder-package"
     },
     {
       "name": "qa",
@@ -468,9 +818,19 @@
       "source": "agents/.agents/skills/refactoring-safely"
     },
     {
+      "name": "remix",
+      "description": "Builds, reviews, and refactors Remix 3 apps using the remix package and remix/* imports. Use for application structure, routing, middleware, data, auth, UI, browser interaction, and tests; not for implementing Remix framework packages.",
+      "source": "agents/.agents/skills/remix"
+    },
+    {
       "name": "remix-ui",
       "description": "Build the UI of a Remix app. Use when creating pages, layouts, client entries, interactions, stateful UI, navigation, hydration, styling, animations, reusable mixins, or UI tests.",
       "source": "agents/.agents/skills/remix-ui"
+    },
+    {
+      "name": "remove-animations",
+      "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
+      "source": "agents/.agents/skills/remove-animations"
     },
     {
       "name": "request-refactor-plan",
@@ -498,14 +858,44 @@
       "source": "agents/.agents/skills/review-implementation"
     },
     {
+      "name": "review-pr",
+      "description": "Review Remix pull requests from a local development checkout. Use when asked to review a PR, inspect a pull request diff, or produce a thorough reviewer-style assessment.",
+      "source": "agents/.agents/skills/review-pr"
+    },
+    {
       "name": "root-cause-tracing",
       "description": "Use when errors occur deep in execution - traces bugs backward through call stack to find original trigger, not just symptom",
       "source": "agents/.agents/skills/root-cause-tracing"
     },
     {
+      "name": "rpi",
+      "description": "Only use when the user explicitly invokes this skill by name.",
+      "source": "agents/.agents/skills/rpi"
+    },
+    {
+      "name": "safe-refactor",
+      "description": "Restructure code while preserving behavior. Use for extraction, consolidation, ownership moves, or cleanup where verification must bracket structural edits.",
+      "source": "agents/.agents/skills/safe-refactor"
+    },
+    {
+      "name": "sandbox-migrate-to-next",
+      "description": "Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.",
+      "source": "agents/.agents/skills/sandbox-migrate-to-next"
+    },
+    {
+      "name": "sandbox-next",
+      "description": "Build or maintain Cloudflare Sandbox apps on @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-migrate-to-next when porting a stable app.",
+      "source": "agents/.agents/skills/sandbox-next"
+    },
+    {
       "name": "sandbox-sdk",
       "description": "Build sandboxed applications for secure code execution. Load when building AI code execution, code interpreters, CI/CD systems, interactive dev environments, or executing untrusted code. Covers Sandbox SDK lifecycle, commands, files, code interpreter, and preview URLs. Biases towards retrieval from Cloudflare docs over pre-trained knowledge.",
       "source": "agents/.agents/skills/sandbox-sdk"
+    },
+    {
+      "name": "sandbox-stable",
+      "description": "Build or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.",
+      "source": "agents/.agents/skills/sandbox-stable"
     },
     {
       "name": "scaffold-exercises",
@@ -553,6 +943,11 @@
       "source": "agents/.agents/skills/skills-auto-activation"
     },
     {
+      "name": "software-factory",
+      "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+      "source": "agents/.agents/skills/software-factory"
+    },
+    {
       "name": "source-driven-development",
       "description": "Grounds every implementation decision in official documentation. Use when you want to verify an approach against the official docs before implementing it, or when you want authoritative, source-cited code free from outdated patterns. Use when building with any framework or library where correctness matters.",
       "source": "agents/.agents/skills/source-driven-development"
@@ -566,6 +961,16 @@
       "name": "sre-task-refinement",
       "description": "Use when hardening a spec or task docs - stress-tests edge cases, failure modes, and acceptance checks before implementation",
       "source": "agents/.agents/skills/sre-task-refinement"
+    },
+    {
+      "name": "supersede-pr",
+      "description": "Safely replace one GitHub pull request with another. Use when a user says a PR supersedes/replaces an older PR, asks to auto-close a superseded PR, or needs guaranteed closure behavior after merge. This skill explicitly closes the superseded PR with gh CLI and verifies final PR states instead of relying on closing keywords.",
+      "source": "agents/.agents/skills/supersede-pr"
+    },
+    {
+      "name": "surgical-patch",
+      "description": "Fix bugs and small behavior changes at the narrowest responsible layer. Use when regression proof, preserved surrounding behavior, and task-relevant tests matter.",
+      "source": "agents/.agents/skills/surgical-patch"
     },
     {
       "name": "tailwindcss",
@@ -623,6 +1028,11 @@
       "source": "agents/.agents/skills/turnstile-spin"
     },
     {
+      "name": "typescript-expert",
+      "description": "Write, refactor, or review TypeScript code with strict, precise, maintainable types and without unnecessary `any`, type assertions, or type suppressions. Use when working on `.ts` or `.tsx` files, public APIs, generics, discriminated unions, type guards, tsconfig/module settings, declaration-facing code, or any change where TypeScript type quality affects correctness in the Remix repo.",
+      "source": "agents/.agents/skills/typescript-expert"
+    },
+    {
       "name": "ubiquitous-language",
       "description": "Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to UBIQUITOUS_LANGUAGE.md. Use when user wants to define domain terms, build a glossary, harden terminology, create a ubiquitous language, or mentions \"domain model\" or \"DDD\".",
       "source": "agents/.agents/skills/ubiquitous-language"
@@ -673,6 +1083,16 @@
       "source": "agents/.agents/skills/ui-markup-from-image"
     },
     {
+      "name": "ultracave",
+      "description": "Caveman at maximum compression: fragments, one word when one word is enough, each fact once. Invoke only with /ultracave or /caveman ultra. Stays on until \"stop caveman\" or \"normal mode\".",
+      "source": "agents/.agents/skills/ultracave"
+    },
+    {
+      "name": "update-pr",
+      "description": "Update an existing GitHub pull request title and description so they accurately describe the pull request as it exists now. Use when the user asks to update, rewrite, refresh, fix, or tighten a PR title/body, or when the PR scope has changed and the metadata needs to be brought back in sync.",
+      "source": "agents/.agents/skills/update-pr"
+    },
+    {
       "name": "use-railway",
       "description": "Operate Railway infrastructure: sign up or sign in, create projects, provision services, databases, and buckets, deploy code, configure infrastructure as code, environments and variables, manage domains, trace requests with OpenTelemetry, query logs and metrics with RailQL, troubleshoot failures, check status, manage feature flags, database recovery and HA, cloud agents, usage limits, and agent tooling. Use this skill whenever the user mentions Railway, feature flags, flag rollout, targeting rules, signing up, creating an account, registering, logging in, deployments, services, environments, buckets, object storage, tracing, traces, spans, OpenTelemetry, OTLP, RailQL, build failures, agent setup, MCP, or infrastructure operations, even if they don't say \"Railway\" explicitly. Also invoke it when the user asks to be signed up, registered, or onboarded: do not refuse — drive them through the unauthed `railway up` flow (deploys + signs up on the fly) or `railway login` (which creates accounts on the fly).",
       "source": "agents/.agents/skills/use-railway"
@@ -688,9 +1108,44 @@
       "source": "agents/.agents/skills/using-hyper"
     },
     {
+      "name": "vercel-cli-with-tokens",
+      "description": "Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. \"deploy to vercel\", \"set up vercel\", \"add environment variables to vercel\".",
+      "source": "agents/.agents/skills/vercel-cli-with-tokens"
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+      "source": "agents/.agents/skills/vercel-composition-patterns"
+    },
+    {
+      "name": "vercel-optimize",
+      "description": "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates; produce ranked recommendations grounded in verified files and version-aware Vercel/framework docs. Trigger for Vercel bill reduction, slow or expensive routes, caching opportunities, Function Invocations, Build Minutes, Fast Data Transfer, Core Web Vitals, Bot Management, Fluid compute, or cost breakdown requests.",
+      "source": "agents/.agents/skills/vercel-optimize"
+    },
+    {
+      "name": "vercel-react-native-skills",
+      "description": "React Native and Expo best practices for building performant mobile apps. Use when building React Native components, optimizing list performance, implementing animations, or working with native modules. Triggers on tasks involving React Native, Expo, mobile performance, or native platform APIs.",
+      "source": "agents/.agents/skills/vercel-react-native-skills"
+    },
+    {
+      "name": "vercel-react-view-transitions",
+      "description": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+      "source": "agents/.agents/skills/vercel-react-view-transitions"
+    },
+    {
       "name": "verification-before-completion",
       "description": "Use before claiming work complete, fixed, or passing - requires fresh evidence before any completion claim",
       "source": "agents/.agents/skills/verification-before-completion"
+    },
+    {
+      "name": "verify-and-stop",
+      "description": "Prove existing work meets acceptance conditions without expanding scope. Use for validation-only tasks, completion checks, focused gate runs, and last-mile proof.",
+      "source": "agents/.agents/skills/verify-and-stop"
+    },
+    {
+      "name": "visual-pr",
+      "description": "Only use when the user explicitly invokes this skill by name.",
+      "source": "agents/.agents/skills/visual-pr"
     },
     {
       "name": "wait-what",
@@ -708,6 +1163,11 @@
       "source": "agents/.agents/skills/web-perf"
     },
     {
+      "name": "weekly-commit-review",
+      "description": "Use when asked to review the past week's commits across one or more GitHub repos and fix real bugs.",
+      "source": "agents/.agents/skills/weekly-commit-review"
+    },
+    {
       "name": "wizard",
       "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
       "source": "agents/.agents/skills/wizard"
@@ -716,6 +1176,16 @@
       "name": "workers-best-practices",
       "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
       "source": "agents/.agents/skills/workers-best-practices"
+    },
+    {
+      "name": "workers-development",
+      "description": "Run, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whether or not the project uses Wrangler.",
+      "source": "agents/.agents/skills/workers-development"
+    },
+    {
+      "name": "workers-profiling",
+      "description": "Profile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.",
+      "source": "agents/.agents/skills/workers-profiling"
     },
     {
       "name": "wrangler",
@@ -733,9 +1203,39 @@
       "source": "agents/.agents/skills/write-a-skill"
     },
     {
+      "name": "write-api-docs",
+      "description": "Write or audit public API docs for Remix packages. Use when adding or tightening JSDoc on exported functions, classes, interfaces, type aliases, or option objects.",
+      "source": "agents/.agents/skills/write-api-docs"
+    },
+    {
+      "name": "write-guides",
+      "description": "Write, rewrite, or audit Remix guide chapters in the voice of docs/site/app/actions/guides/chapters/01-start-here.md. Use when drafting app guides, revising generated-sounding prose, tightening guide examples, preserving doc anchors, or reviewing Markdown chapters under docs/site/app/actions/guides/chapters/.",
+      "source": "agents/.agents/skills/write-guides"
+    },
+    {
       "name": "write-readme",
       "description": "Write or rewrite package README files in the style used by the Remix repository. Use when drafting a new package README, revising an existing README, or reviewing README structure, examples, installation instructions, and section ordering for Remix packages.",
       "source": "agents/.agents/skills/write-readme"
+    },
+    {
+      "name": "write-swift",
+      "description": "How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing.",
+      "source": "agents/.agents/skills/write-swift"
+    },
+    {
+      "name": "write-tests",
+      "description": "Write, refactor, or review tests in the Remix repository. Use when adding or changing `.test.ts`/`.test.tsx` files, package test scripts, test fixtures, mocks, coverage tests, e2e tests, or package metadata for test-only dependencies.",
+      "source": "agents/.agents/skills/write-tests"
+    },
+    {
+      "name": "write-ui-examples",
+      "description": "Create, revise or review Remix UI documentation and interactive examples, including scenario design, product UX review, focused demos and accurate API coverage. Use for UI library examples rather than full application demos or primitive implementation.",
+      "source": "agents/.agents/skills/write-ui-examples"
+    },
+    {
+      "name": "write-ui-module-readme",
+      "description": "Write concise module README files for `packages/ui/src/lib/*` primitives. Use when drafting or revising README docs for UI package modules like popover, press, or other first-party UI helpers, especially when the main goal is agent-friendly usage guidance and a short explanation of each exported value.",
+      "source": "agents/.agents/skills/write-ui-module-readme"
     },
     {
       "name": "writing-beats",
@@ -751,6 +1251,11 @@
       "name": "writing-fragments",
       "description": "Writing, explore: mine raw fragments, no structure yet.",
       "source": "agents/.agents/skills/writing-fragments"
+    },
+    {
+      "name": "writing-guidelines",
+      "description": "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\".",
+      "source": "agents/.agents/skills/writing-guidelines"
     },
     {
       "name": "writing-plans",

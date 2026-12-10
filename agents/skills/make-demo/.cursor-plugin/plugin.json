@@ -1,0 +1,4 @@
+{
+  "name": "make-demo",
+  "description": "Create or revise demos in the Remix repository. Use when adding a new demo under demos/, updating an existing demo, or reviewing demo code to ensure it showcases Remix packages, strong code hygiene, and production-quality patterns."
+}

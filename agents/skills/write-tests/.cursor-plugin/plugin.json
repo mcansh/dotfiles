@@ -1,0 +1,4 @@
+{
+  "name": "write-tests",
+  "description": "Write, refactor, or review tests in the Remix repository. Use when adding or changing `.test.ts`/`.test.tsx` files, package test scripts, test fixtures, mocks, coverage tests, e2e tests, or package metadata for test-only dependencies."
+}

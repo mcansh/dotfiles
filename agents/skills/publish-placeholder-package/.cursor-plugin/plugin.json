@@ -1,0 +1,4 @@
+{
+  "name": "publish-placeholder-package",
+  "description": "Publish a placeholder npm package at version 0.0.0 so package names are reserved and npm OIDC permissions can be configured before CI publishing. Use when creating a brand-new package that is not ready for full release."
+}

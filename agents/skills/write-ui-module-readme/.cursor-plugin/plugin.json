@@ -1,0 +1,4 @@
+{
+  "name": "write-ui-module-readme",
+  "description": "Write concise module README files for `packages/ui/src/lib/*` primitives. Use when drafting or revising README docs for UI package modules like popover, press, or other first-party UI helpers, especially when the main goal is agent-friendly usage guidance and a short explanation of each exported value."
+}

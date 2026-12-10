@@ -1,0 +1,4 @@
+{
+  "name": "add-package",
+  "description": "Create or align a package in the Remix monorepo to match existing package conventions. Use when adding a brand new package under packages/, or when fixing an existing package's structure, test setup, TypeScript/build config, code style, and README layout to match the rest of Remix 3."
+}

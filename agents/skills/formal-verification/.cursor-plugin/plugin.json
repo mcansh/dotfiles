@@ -1,0 +1,4 @@
+{
+  "name": "formal-verification",
+  "description": "Formally verify stateful protocols, concurrent async workflows, and state machines in the Remix repository using the pure-TypeScript explicit-state model checker (`scripts/utils/model-checker.ts`) and transition-covering Model-Based Testing (MBT). Use when verifying safety invariants, liveness/deadlock freedom, cancellation/abort interleavings, lock/transaction protocols, or bridging a formal state model to real package tests."
+}
