@@ -7,6 +7,18 @@ my macbooks dotfiles
 Edit managed skills in `agents/skills/`. The global links under
 `~/.agents/skills/` resolve to these files.
 
+Import missing skills from one or more repositories with `update-skills --add`.
+The import skips existing skills and updates the global links, source lock, and
+Cursor catalog. Add `--skill NAME` for each skill you want from a single source.
+
+```bash
+update-skills --add https://github.com/addyosmani/agent-skills --skill accessibility-engineering
+update-skills --add https://github.com/mattpocock/skills --add https://github.com/cloudflare/skills
+```
+
+Imports use PyYAML when installed and fall back to Ruby's standard YAML parser
+on macOS.
+
 Run `update-skills` to fetch updates for all managed skills or pass skill names
 to update a subset. Fish's `update-all` also runs this command. Use it for
 global updates because running `npx skills update --global` directly replaces

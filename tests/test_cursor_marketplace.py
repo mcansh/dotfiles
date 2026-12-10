@@ -76,7 +76,7 @@ class MarketplaceTests(unittest.TestCase):
                          "name: b\ndescription: []", "[not, a, mapping]", "name: ["]:
             with self.subTest(metadata=metadata):
                 self.skill("b", metadata)
-                with self.assertRaises((ValueError, marketplace.yaml.YAMLError)):
+                with self.assertRaises(ValueError):
                     self.sync()
                 self.assertEqual(before, (self.root / marketplace.MARKETPLACE).read_bytes())
                 self.assertFalse((self.root / marketplace.SKILLS / "b/.cursor-plugin").exists())

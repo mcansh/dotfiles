@@ -5,9 +5,14 @@ import argparse
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 
-import yaml
+try:
+    import yaml
+except ModuleNotFoundError:
+    yaml = None
 
 
 SKILLS = Path("agents/.agents/skills")
@@ -19,6 +24,43 @@ def render(value):
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
+def load_frontmatter(text):
+    if yaml is not None:
+        try:
+            return yaml.safe_load(text)
+        except yaml.YAMLError as error:
+            raise ValueError(str(error)) from error
+    ruby = shutil.which("ruby")
+    if not ruby:
+        raise ValueError("Install PyYAML from scripts/requirements-cursor-marketplace.txt or make Ruby available")
+    result = subprocess.run(
+        [ruby, "-rpsych", "-rjson", "-e", "puts JSON.generate(Psych.safe_load(STDIN.read))"],
+        input=text, text=True, capture_output=True,
+    )
+    if result.returncode:
+        raise ValueError(result.stderr.strip())
+    return json.loads(result.stdout)
+
+
+def plugin_metadata(source):
+    lines = source.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        raise ValueError(f"{source}: missing YAML frontmatter")
+    try:
+        metadata = load_frontmatter("\n".join(lines[1:lines.index("---", 1)]))
+    except ValueError as error:
+        raise ValueError(f"{source}: {error}") from error
+    if not isinstance(metadata, dict):
+        raise ValueError(f"{source}: frontmatter must be a mapping")
+    name = metadata.get("name")
+    description = metadata.get("description")
+    if not isinstance(name, str) or not IDENTIFIER.fullmatch(name):
+        raise ValueError(f"{source}: name must be lowercase kebab-case")
+    if not isinstance(description, str) or not description.strip():
+        raise ValueError(f"{source}: description must be a nonempty string")
+    return {"name": name, "description": description.strip()}
+
+
 def sync(root, check=False):
     """Validate all skills before changing any generated files."""
     skills = root / SKILLS
@@ -28,26 +70,13 @@ def sync(root, check=False):
     for source in sorted(skills.glob("*/SKILL.md")):
         if source.is_symlink() and not source.exists():
             continue
-        text = source.read_text(encoding="utf-8")
-        lines = text.splitlines()
-        if not lines or lines[0] != "---" or "---" not in lines[1:]:
-            raise ValueError(f"{source}: missing YAML frontmatter")
-        end = lines.index("---", 1)
-        metadata = yaml.safe_load("\n".join(lines[1:end]))
-        if not isinstance(metadata, dict):
-            raise ValueError(f"{source}: frontmatter must be a mapping")
-        name = metadata.get("name")
-        description = metadata.get("description")
-        if not isinstance(name, str) or not IDENTIFIER.fullmatch(name):
-            raise ValueError(f"{source}: name must be lowercase kebab-case")
+        plugin = plugin_metadata(source)
+        name = plugin["name"]
         if name in names:
             raise ValueError(f"{source}: duplicate skill name {name}")
-        if not isinstance(description, str) or not description.strip():
-            raise ValueError(f"{source}: description must be a nonempty string")
         names.add(name)
         # Cursor discovers a root SKILL.md as a single-skill plugin. Keeping
         # the plugin root here also preserves scripts and relative references.
-        plugin = {"name": name, "description": description.strip()}
         path = source.parent.relative_to(root)
         expected[path / ".cursor-plugin/plugin.json"] = render(plugin)
         entries.append({**plugin, "source": path.as_posix()})
@@ -87,7 +116,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         ok = sync(Path(__file__).resolve().parent.parent, check=args.check)
-    except (ValueError, yaml.YAMLError, OSError) as error:
+    except (ValueError, OSError) as error:
         print(error, file=sys.stderr)
         sys.exit(1)
     sys.exit(0 if ok else 1)

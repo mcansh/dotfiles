@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 
 import argparse
+from contextlib import ExitStack, contextmanager
+import fcntl
 import json
 import os
+import runpy
 import shlex
 import shutil
 import subprocess
@@ -14,7 +17,8 @@ def managed_skills(repo):
     catalog = repo / "agents/.agents/skills"
     central = repo / "agents/skills"
     names = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "agents/.agents/skills"], cwd=repo
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+         "--", "agents/.agents/skills"], cwd=repo
     ).decode().split("\0")
     return {
         alias.name: alias
@@ -79,6 +83,123 @@ def replace_file(target, source):
         staged.unlink(missing_ok=True)
 
 
+@contextmanager
+def skill_lock(home):
+    directory = home / ".agents"
+    directory.mkdir(exist_ok=True)
+    descriptor = os.open(directory, os.O_RDONLY)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(descriptor)
+
+
+def run_skills(home, *args):
+    # Resolve npm and Node before isolating the skills process.
+    node = subprocess.check_output(["node", "-p", "process.execPath"], text=True).strip()
+    node_path = shlex.quote(f"{Path(node).parent}:")
+    arguments = shlex.join([f"HOME={home}", "DISABLE_TELEMETRY=1", "skills", *args])
+    invocation = f'exec /usr/bin/env -i PATH={node_path}"$PATH" {arguments}'
+    subprocess.run(["npx", "--yes", "--package=skills@latest", "-c", invocation], cwd=home, check=True)
+
+
+def add_skills(repo, home, sources, names):
+    lock_path = repo / "agents/.agents/.skill-lock.json"
+    marketplace_path = repo / ".cursor-plugin/marketplace.json"
+    catalog = repo / "agents/.agents/skills"
+    central = repo / "agents/skills"
+    global_dir = home / ".agents/skills"
+    original_lock = lock_path.read_bytes()
+    original_marketplace = marketplace_path.read_bytes()
+    lock = json.loads(original_lock)
+    marketplace = json.loads(original_marketplace)
+    existing = set(lock["skills"]) | {plugin["name"] for plugin in marketplace["plugins"]}
+    for directory in (catalog, central, global_dir):
+        if directory.exists():
+            existing.update(path.name for path in directory.iterdir())
+
+    with tempfile.TemporaryDirectory(prefix="dotfiles-skill-add-") as directory:
+        staging = Path(directory)
+        additions = {}
+        for index, source in enumerate(sources):
+            scratch = staging / str(index)
+            scratch.mkdir()
+            options = [word for name in names for word in ("--skill", name)]
+            run_skills(
+                scratch, "add", source, "--global", "--yes", "--agent", "codex", "--json",
+                *options,
+            )
+            skill_root = scratch / ".agents/skills"
+            downloaded = {path.name: path for path in skill_root.iterdir()}
+            entries = json.loads((scratch / ".agents/.skill-lock.json").read_text())["skills"]
+            if downloaded.keys() != entries.keys():
+                raise ValueError(f"Installed skills and source lock entries differ for {source}")
+            for name, path in sorted(downloaded.items()):
+                if name in existing:
+                    print(f"Already installed or reserved: {name}")
+                    continue
+                existing.add(name)
+                additions[name] = (path, entries[name])
+
+        if not additions:
+            print("No new skills to add")
+            return
+
+        metadata = runpy.run_path(str(repo / "scripts/sync-cursor-marketplace.py"))
+        excluded = set((repo / "agents/.stow-local-ignore").read_text().splitlines())
+        for name, (source, entry) in additions.items():
+            if (not metadata["IDENTIFIER"].fullmatch(name)
+                    or "uwm" in name or f"skills/{name}" in excluded):
+                raise ValueError(f"Skill cannot be managed by dotfiles: {name}")
+            if source.is_symlink() or any(path.is_symlink() for path in source.rglob("*")):
+                raise ValueError(f"Unexpected symlink in downloaded skill: {name}")
+            plugin = metadata["plugin_metadata"](source / "SKILL.md")
+            if plugin["name"] != name:
+                raise ValueError(f"Skill name does not match its directory: {name}")
+            for path in source.rglob("*"):
+                if path.is_file() and b"uwm" in path.read_bytes().lower():
+                    raise ValueError(f"Skill contains excluded UWM content: {name}")
+            target = catalog / name
+            marketplace["plugins"].append({**plugin, "source": target.relative_to(repo).as_posix()})
+            manifest = source / ".cursor-plugin/plugin.json"
+            manifest.parent.mkdir(exist_ok=True)
+            manifest.write_text(metadata["render"](plugin), encoding="utf-8")
+            lock["skills"][name] = entry
+
+        marketplace["plugins"].sort(key=lambda plugin: plugin["source"])
+        if lock_path.read_bytes() != original_lock or marketplace_path.read_bytes() != original_marketplace:
+            raise ValueError("The skill catalogs changed during download. Run update-skills again.")
+        global_dir.mkdir(parents=True, exist_ok=True)
+        if global_dir.resolve() != global_dir:
+            raise ValueError(f"Expected a real directory at {global_dir}")
+        with ExitStack() as rollback:
+            for name, (source, _) in additions.items():
+                destination = central / name
+                destination.mkdir()
+                rollback.callback(shutil.rmtree, destination)
+                shutil.copytree(source, destination, dirs_exist_ok=True)
+                alias = catalog / name
+                alias.symlink_to(os.path.relpath(destination, alias.parent), target_is_directory=True)
+                rollback.callback(alias.unlink)
+                installed = global_dir / name
+                installed.symlink_to(os.path.relpath(alias, installed.parent), target_is_directory=True)
+                rollback.callback(installed.unlink)
+            for path, original, updated in (
+                (lock_path, original_lock, lock), (marketplace_path, original_marketplace, marketplace),
+            ):
+                backup = staging / f"{path.name}.original"
+                backup.write_bytes(original)
+                shutil.copymode(path, backup)
+                staged = staging / path.name
+                staged.write_text(metadata["render"](updated), encoding="utf-8")
+                shutil.copymode(path, staged)
+                replace_file(path, staged)
+                rollback.callback(replace_file, path, backup)
+            rollback.pop_all()
+        print(f"Added and linked {len(additions)} skills: {', '.join(additions)}")
+
+
 def update_skills(repo, managed, names):
     lock_path = repo / "agents/.agents/.skill-lock.json"
     original = lock_path.read_bytes()
@@ -87,7 +208,7 @@ def update_skills(repo, managed, names):
     selected = set(names) if names else entries.keys() & managed.keys()
     unknown = selected - (entries.keys() & managed.keys())
     if unknown:
-        raise ValueError(f"Skills are not managed and tracked: {', '.join(sorted(unknown))}")
+        raise ValueError(f"Skills are not managed with an upstream source: {', '.join(sorted(unknown))}")
     if not selected:
         print("No dotfiles skills have an upstream update source")
         return
@@ -102,15 +223,7 @@ def update_skills(repo, managed, names):
             shutil.copytree(managed[name], staged_skills / name, symlinks=True)
         staged_lock.write_text(json.dumps({**lock, "skills": staged_entries}))
 
-        # Keep npm on the real home for its cache, then isolate the skills process.
-        node = subprocess.check_output(["node", "-p", "process.execPath"], text=True).strip()
-        node_path = shlex.quote(f"{Path(node).parent}:")
-        arguments = shlex.join([
-            f"HOME={home}",
-            "DISABLE_TELEMETRY=1", "skills", "update", "--global", "--yes",
-        ])
-        invocation = f'exec /usr/bin/env -i PATH={node_path}"$PATH" {arguments}'
-        subprocess.run(["npx", "--yes", "--package=skills@latest", "-c", invocation], cwd=home, check=True)
+        run_skills(home, "update", "--global", "--yes")
 
         updated = json.loads(staged_lock.read_text())["skills"]
         if updated.keys() != staged_entries.keys():
@@ -148,19 +261,33 @@ def update_skills(repo, managed, names):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Update global skills through dotfiles.")
-    parser.add_argument("--link", action="store_true", help="Restore installed links without downloading updates")
+    parser = argparse.ArgumentParser(description="Add or update global skills through dotfiles.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--link", action="store_true", help="Restore installed links without downloading updates")
+    mode.add_argument("--add", action="append", metavar="SOURCE", help="Import missing skills from a repository")
+    parser.add_argument("--skill", action="append", default=[], help="Select a skill when using --add")
     parser.add_argument("skills", nargs="*", help="Update only these managed skills")
     args = parser.parse_args()
     if args.link and args.skills:
         parser.error("--link applies to all managed global skills")
+    if args.add and args.skills:
+        parser.error("Use --skill NAME to select skills when importing")
+    if args.skill and (not args.add or len(args.add) != 1):
+        parser.error("--skill requires exactly one --add source")
+    if args.add and any(value.startswith("-") for value in [*args.add, *args.skill]):
+        parser.error("Sources and skill names cannot start with a dash")
     repo = Path(__file__).resolve().parents[3]
     home = Path.home().resolve()
     try:
-        managed = managed_skills(repo)
-        link_skills(home, managed)
-        if not args.link:
-            update_skills(repo, managed, args.skills)
+        with skill_lock(home):
+            if args.add:
+                sources = [str(Path(source).resolve()) if Path(source).exists() else source for source in args.add]
+                add_skills(repo, home, sources, args.skill)
+            else:
+                managed = managed_skills(repo)
+                link_skills(home, managed)
+                if not args.link:
+                    update_skills(repo, managed, args.skills)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"update-skills: {error}\n")
 
