@@ -11,34 +11,34 @@
       "updatedAt": "2026-08-12T17:45:19.345Z"
     },
     "animation-vocabulary": {
+      "commit": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "installedAt": "2026-07-08T13:30:21.022Z",
+      "skillFolderHash": "44c992d3da80abcdf0c268995d40ac71d8bc2e19",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
       "source": "emilkowalski/skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skill.git",
-      "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "skillFolderHash": "5b8f08921a61e64893d5d4572752b3362cb8a24d",
-      "installedAt": "2026-07-08T13:30:21.022Z",
-      "updatedAt": "2026-11-18T20:12:51.432Z",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+      "updatedAt": "2026-12-10T15:47:05.110Z"
     },
     "emil-design-eng": {
+      "commit": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "installedAt": "2026-07-08T13:30:21.024Z",
+      "skillFolderHash": "d8c8b5f9fba115622ba2d1b840621c3fd6f8cb86",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
       "source": "emilkowalski/skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skill.git",
-      "skillPath": "skills/emil-design-eng/SKILL.md",
-      "skillFolderHash": "8086a08e5ebde316c4b9226764f1f2196e1869fa",
-      "installedAt": "2026-07-08T13:30:21.024Z",
-      "updatedAt": "2026-11-18T20:12:51.621Z",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+      "updatedAt": "2026-12-10T15:47:05.281Z"
     },
     "review-animations": {
+      "commit": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "installedAt": "2026-07-08T13:30:21.025Z",
+      "skillFolderHash": "1589e7ef22ddddcbff4706ee72160ce836c30476",
+      "skillPath": "skills/review-animations/SKILL.md",
       "source": "emilkowalski/skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skill.git",
-      "skillPath": "skills/review-animations/SKILL.md",
-      "skillFolderHash": "5b83aaadbcae77e09b07b5057c342b8074f7225b",
-      "installedAt": "2026-07-08T13:30:21.025Z",
-      "updatedAt": "2026-11-18T20:12:51.915Z",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c"
+      "updatedAt": "2026-12-10T15:47:05.452Z"
     },
     "api-and-interface-design": {
       "source": "addyosmani/agent-skills",
@@ -501,14 +501,14 @@
       "updatedAt": "2026-09-24T19:58:08.911Z"
     },
     "grilling": {
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "installedAt": "2026-09-04T20:54:09.038Z",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "cc8ff87b358cf0330007c7538574bc274154869a",
-      "installedAt": "2026-09-04T20:54:09.038Z",
-      "updatedAt": "2026-12-07T15:43:59.469Z",
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
+      "updatedAt": "2026-12-10T15:47:05.866Z"
     },
     "handoff": {
       "source": "mattpocock/skills",
@@ -717,14 +717,14 @@
       "updatedAt": "2026-11-04T21:12:55.870Z"
     },
     "ask-matt": {
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "installedAt": "2026-09-24T19:58:08.914Z",
+      "skillFolderHash": "5335e4c6f4d929dbc85083247dab246859da1f8b",
+      "skillPath": "skills/engineering/ask-matt/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/ask-matt/SKILL.md",
-      "skillFolderHash": "b1734482407b989385050967838059194c527f3e",
-      "installedAt": "2026-09-24T19:58:08.914Z",
-      "updatedAt": "2026-12-07T15:43:58.941Z",
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
+      "updatedAt": "2026-12-10T15:47:05.661Z"
     },
     "git-guardrails-claude-code": {
       "source": "mattpocock/skills",
