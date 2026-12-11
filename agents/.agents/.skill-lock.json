@@ -31,14 +31,14 @@
       "updatedAt": "2026-12-10T15:47:05.281Z"
     },
     "review-animations": {
-      "commit": "5eb02f79fddaeb6599f0a7c793048022ea60c636",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "installedAt": "2026-07-08T13:30:21.025Z",
-      "skillFolderHash": "1589e7ef22ddddcbff4706ee72160ce836c30476",
+      "skillFolderHash": "d7b6343f70a033d81be9293adff868a65a99d4ce",
       "skillPath": "skills/review-animations/SKILL.md",
       "source": "emilkowalski/skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skill.git",
-      "updatedAt": "2026-12-10T15:47:05.452Z"
+      "updatedAt": "2026-12-11T18:40:34.977Z"
     },
     "api-and-interface-design": {
       "source": "addyosmani/agent-skills",
@@ -569,14 +569,14 @@
       "updatedAt": "2026-09-24T19:58:08.915Z"
     },
     "impeccable": {
+      "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
+      "installedAt": "2026-09-24T17:28:30.693Z",
+      "skillFolderHash": "c245a6074e9487be0b672a7590c62a27d3e132b8",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
-      "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "skillFolderHash": "19e0d5c8a00c4e57398a3f731660ebe0435cb385",
-      "installedAt": "2026-09-24T17:28:30.693Z",
-      "updatedAt": "2026-12-03T17:38:53.716Z",
-      "commit": "85d0df9e210df6e5f88db32fd44657a2e34ce9f8"
+      "updatedAt": "2026-12-11T18:40:42.383Z"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",
@@ -648,13 +648,14 @@
       "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
     },
     "tdd": {
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "installedAt": "2026-09-24T19:58:08.905Z",
+      "skillFolderHash": "c1721392e602fd19c205036c1e79a375ffca7690",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
-      "installedAt": "2026-09-24T19:58:08.905Z",
-      "updatedAt": "2026-10-13T19:57:28.697Z"
+      "updatedAt": "2026-12-11T18:40:35.199Z"
     },
     "setup-matt-pocock-skills": {
       "source": "mattpocock/skills",
@@ -1468,14 +1469,14 @@
       "updatedAt": "2026-12-10T16:13:09.049Z"
     },
     "vercel-composition-patterns": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "installedAt": "2026-12-10T16:12:45.111Z",
-      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "skillFolderHash": "e55d99229b270a9a9ae203937ae20fc0868db07f",
       "skillPath": "skills/composition-patterns/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-12-10T16:12:45.111Z"
+      "updatedAt": "2026-12-11T18:40:35.574Z"
     },
     "deploy-to-vercel": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -1488,24 +1489,24 @@
       "updatedAt": "2026-12-10T16:12:45.113Z"
     },
     "vercel-react-native-skills": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "installedAt": "2026-12-10T16:12:45.114Z",
-      "skillFolderHash": "8b4c6a51914e2111ab6f4f00cb81778652aa241d",
+      "skillFolderHash": "4b7d85b94b5ecfe2c26a872647fcbebe74b090c2",
       "skillPath": "skills/react-native-skills/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-12-10T16:12:45.114Z"
+      "updatedAt": "2026-12-11T18:40:39.394Z"
     },
     "vercel-react-view-transitions": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "installedAt": "2026-12-10T16:12:45.115Z",
-      "skillFolderHash": "b490379f71eee822cf207605ce4fceaff6e10330",
+      "skillFolderHash": "05dd9148a0484dc2333d85a9fbf2451f5e88a00f",
       "skillPath": "skills/react-view-transitions/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-12-10T16:12:45.115Z"
+      "updatedAt": "2026-12-11T18:40:39.681Z"
     },
     "vercel-cli-with-tokens": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -1518,14 +1519,14 @@
       "updatedAt": "2026-12-10T16:12:45.116Z"
     },
     "vercel-optimize": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "installedAt": "2026-12-10T16:12:45.116Z",
-      "skillFolderHash": "0901aa3667db7a6e5cc40b213327290bf6556373",
+      "skillFolderHash": "a23c5f4b45ae66cd00e2b69e6ea4f56a3e2fb57c",
       "skillPath": "skills/vercel-optimize/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "updatedAt": "2026-12-10T16:12:45.116Z"
+      "updatedAt": "2026-12-11T18:40:38.481Z"
     },
     "writing-guidelines": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -1837,14 +1838,14 @@
       "updatedAt": "2026-12-10T16:13:38.937Z"
     },
     "release-plannotator": {
-      "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
+      "commit": "7427d399952b0d67f400ee9500848202b4aa537c",
       "installedAt": "2026-12-10T16:39:53.440Z",
-      "skillFolderHash": "220c12c01b05f65fc3a26c24978bd330481a04b891b38839a90dfb15c4dfe0ca",
+      "skillFolderHash": "9abde6d8232dd865bc887a157b78b4546f49c70853c2fd5e7cebb22ac5161ab8",
       "skillPath": ".agents/skills/release/SKILL.md",
       "source": "backnotprop/plannotator",
       "sourceType": "github",
       "sourceUrl": "https://github.com/backnotprop/plannotator.git",
-      "updatedAt": "2026-12-10T16:39:53.440Z"
+      "updatedAt": "2026-12-11T18:40:40.599Z"
     },
     "review-renovate": {
       "commit": "f18096c8a5bc21d157ce01b74b263e79175e62ea",
