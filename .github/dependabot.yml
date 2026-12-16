@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      time: "10:00"
+      timezone: America/Detroit
+    assignees:
+      - mcansh
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /config/.config
+    schedule:
+      interval: weekly
+      time: "10:00"
+      timezone: America/Detroit
+    assignees:
+      - mcansh
+
+  - package-ecosystem: npm
+    directory: /config/.config/opencode
+    schedule:
+      interval: weekly
+      time: "10:00"
+      timezone: America/Detroit
+    assignees:
+      - mcansh
