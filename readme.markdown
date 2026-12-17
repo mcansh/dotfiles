@@ -30,10 +30,14 @@ reports any conflicting local content.
 
 ## Cursor skills marketplace
 
-Each skill in `agents/.agents/skills/` is an individually installable Cursor
-plugin. The root `.cursor-plugin/marketplace.json` indexes those directories;
-each generated `.cursor-plugin/plugin.json` uses Cursor's root `SKILL.md`
-discovery. Instructions, scripts, and references stay in their original folders.
+Each managed skill is a real directory at `agents/skills/<name>/`.
+`agents/.agents/skills/<name>` stays a symlink to that directory so local agents
+can discover the same files. The root `.cursor-plugin/marketplace.json` indexes
+`agents/skills/<name>`, never the symlink. Cursor installs a plugin with
+`git sparse-checkout set --cone`, and cone mode rejects a symlink path. Each
+generated `.cursor-plugin/plugin.json` lives in the real skill directory and
+uses Cursor's root `SKILL.md` discovery. Instructions, scripts, and references
+stay in their original folders.
 
 Import `https://github.com/mcansh/dotfiles` from **Dashboard → Plugins & MCPs →
 Team Marketplaces → Add Marketplace → Import from Repo**. Enable **Auto Refresh**
@@ -41,7 +45,7 @@ to pick up repository changes, then install skills from **Customize**. Team
 marketplaces require a Cursor Teams or Enterprise plan and the Cursor GitHub App
 for Auto Refresh. See [Cursor's plugin docs](https://cursor.com/docs/plugins).
 
-For a local preview, copy a skill's whole directory (including its generated
+For a local preview, copy `agents/skills/<skill-name>/` (including its generated
 `.cursor-plugin/` directory) into `~/.cursor/plugins/local/<skill-name>/`, reload
 Cursor, and check **Customize**. Local plugin imports must be allowed by your
 organization.
@@ -62,6 +66,7 @@ To regenerate or check locally (Python 3.12+):
 python3 -m pip install -r scripts/requirements-cursor-marketplace.txt
 python3 scripts/sync-cursor-marketplace.py
 python3 scripts/sync-cursor-marketplace.py --check
+python3 scripts/sync-cursor-marketplace.py --verify-sparse-checkout
 python3 -m unittest discover -s tests -p 'test_cursor_marketplace.py'
 ```
 

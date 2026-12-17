@@ -160,8 +160,11 @@ def add_skills(repo, home, sources, names):
             for path in source.rglob("*"):
                 if path.is_file() and b"uwm" in path.read_bytes().lower():
                     raise ValueError(f"Skill contains excluded UWM content: {name}")
-            target = catalog / name
-            marketplace["plugins"].append({**plugin, "source": target.relative_to(repo).as_posix()})
+            # Publish the real directory. The alias symlink is only for local discovery.
+            marketplace["plugins"].append({
+                **plugin,
+                "source": (metadata["CANONICAL_SKILLS"] / name).as_posix(),
+            })
             manifest = source / ".cursor-plugin/plugin.json"
             manifest.parent.mkdir(exist_ok=True)
             manifest.write_text(metadata["render"](plugin), encoding="utf-8")

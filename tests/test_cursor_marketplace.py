@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -93,7 +94,114 @@ class MarketplaceTests(unittest.TestCase):
         external.symlink_to(self.root / "missing-app/SKILL.md")
         self.sync()
         self.assertEqual([p["name"] for p in self.catalog()["plugins"]], ["sample"])
+        self.assertEqual(self.catalog()["plugins"][0]["source"], "agents/skills/sample")
         self.assertTrue(self.sync(check=True))
+
+    def test_alias_catalog_publishes_real_directory_and_keeps_the_symlink(self):
+        skill = self.skill("sample", "name: sample\ndescription: Available")
+        hidden = self.skill("hidden-copy", "name: hidden-copy\ndescription: Not a plugin")
+        alias_root = self.root / "agents/.agents/skills"
+        alias_root.mkdir(parents=True)
+        alias = alias_root / "sample"
+        alias.symlink_to(Path("../../skills/sample"), target_is_directory=True)
+        broken = alias_root / "missing"
+        broken.symlink_to(Path("../../skills/missing"), target_is_directory=True)
+        self.sync()
+        self.assertEqual(
+            [(plugin["name"], plugin["source"]) for plugin in self.catalog()["plugins"]],
+            [("sample", "agents/skills/sample")],
+        )
+        self.assertEqual(alias.readlink().as_posix(), "../../skills/sample")
+        self.assertFalse(skill.parent.is_symlink())
+        self.assertTrue((skill.parent / ".cursor-plugin/plugin.json").is_file())
+        self.assertFalse((hidden.parent / ".cursor-plugin").exists())
+        self.assertTrue(self.sync(check=True))
+
+    def test_symlink_skill_directory_is_rejected(self):
+        outside = self.root / "elsewhere/sample"
+        outside.mkdir(parents=True)
+        (outside / "SKILL.md").write_text("---\nname: sample\ndescription: Outside\n---\n")
+        link = self.root / marketplace.SKILLS / "sample"
+        link.parent.mkdir(parents=True)
+        link.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "real directory, not a symlink"):
+            self.sync()
+        self.assertFalse((self.root / marketplace.MARKETPLACE).exists())
+        self.assertTrue(link.is_symlink())
+
+    def test_real_directory_in_the_alias_catalog_is_rejected(self):
+        skill = self.skill("sample", "name: sample\ndescription: Available")
+        alias_root = self.root / "agents/.agents/skills"
+        alias_root.mkdir(parents=True)
+        alias = alias_root / "sample"
+        alias.mkdir()
+        (alias / "SKILL.md").write_text("---\nname: sample\ndescription: Available\n---\n")
+        with self.assertRaisesRegex(ValueError, "must be a symlink"):
+            self.sync()
+        self.assertFalse((self.root / marketplace.MARKETPLACE).exists())
+        self.assertTrue(alias.is_dir())
+        self.assertFalse(alias.is_symlink())
+        self.assertTrue(skill.is_file())
+
+    def test_cone_sparse_checkout_accepts_real_source_and_rejects_symlink(self):
+        self.skill("sample", "name: sample\ndescription: Available")
+        alias_root = self.root / "agents/.agents/skills"
+        alias_root.mkdir(parents=True)
+        (alias_root / "sample").symlink_to(Path("../../skills/sample"), target_is_directory=True)
+        self.sync()
+        self.commit_repo()
+        self.assertEqual(marketplace.verify_sparse_checkout(self.root), ["agents/skills/sample"])
+        denied = self.sparse_checkout("agents/.agents/skills/sample")
+        self.assertNotEqual(denied.returncode, 0)
+        self.assertIn("is not a directory", denied.stderr)
+        accepted = self.sparse_checkout("agents/skills/sample")
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+        catalog = self.catalog()
+        catalog["plugins"][0]["source"] = "agents/.agents/skills/sample"
+        (self.root / marketplace.MARKETPLACE).write_text(marketplace.render(catalog))
+        with self.assertRaisesRegex(ValueError, "agents/.agents/skills/sample"):
+            marketplace.verify_sparse_checkout(self.root)
+
+    def test_repository_sources_pass_cone_sparse_checkout(self):
+        repo = Path(__file__).resolve().parents[1]
+        sources = marketplace.verify_sparse_checkout(repo)
+        self.assertGreaterEqual(len(sources), 1)
+        aliases = repo / "agents/.agents/skills"
+        for alias in aliases.iterdir():
+            if alias.name.startswith(".") or not alias.exists():
+                continue
+            self.assertTrue(alias.is_symlink(), alias)
+            self.assertEqual(alias.resolve(), (repo / "agents/skills" / alias.name).resolve())
+
+    def test_workflow_verifies_sparse_checkout(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github/workflows/cursor-marketplace.yml"
+        text = workflow.read_text(encoding="utf-8")
+        self.assertEqual(text.count("--verify-sparse-checkout"), 2)
+        self.assertIn("agents/skills/*/.cursor-plugin/plugin.json", text)
+
+    def commit_repo(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "--", "."], cwd=self.root, check=True)
+        subprocess.run(
+            [
+                "git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                "-c", "commit.gpgsign=false", "commit", "-qm", "init",
+            ],
+            cwd=self.root, check=True,
+        )
+
+    def sparse_checkout(self, source):
+        with tempfile.TemporaryDirectory(prefix="cone-") as temp:
+            clone = Path(temp) / "clone"
+            subprocess.run(
+                ["git", "clone", "--local", "--no-checkout", "--quiet", str(self.root), str(clone)],
+                check=True,
+            )
+            subprocess.run(["git", "read-tree", "HEAD"], cwd=clone, check=True)
+            return subprocess.run(
+                ["git", "sparse-checkout", "set", "--cone", "--", ".cursor-plugin", ".claude-plugin", source],
+                cwd=clone, capture_output=True, text=True,
+            )
 
 
 if __name__ == "__main__":
