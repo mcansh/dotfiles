@@ -58,7 +58,11 @@ class SkillImportTests(unittest.TestCase):
         self.assertEqual(before, (self.lock.read_bytes(), self.market.read_bytes()))
         self.assertEqual((existing / "SKILL.md").read_text(), "Existing local skill")
         self.assertEqual(list(json.loads(self.lock.read_text())["skills"]), ["new-skill"])
-        self.assertEqual(json.loads(self.market.read_text())["plugins"][0]["name"], "new-skill")
+        plugin = json.loads(self.market.read_text())["plugins"][0]
+        self.assertEqual(plugin["name"], "new-skill")
+        self.assertEqual(plugin["source"], "agents/skills/new-skill")
+        self.assertFalse((self.central / "new-skill").is_symlink())
+        self.assertTrue((self.aliases / "new-skill").is_symlink())
         installed = self.global_dir / "new-skill"
         self.assertTrue(installed.is_symlink())
         self.assertEqual((installed / "reference.md").read_text(), "Bundled resource")

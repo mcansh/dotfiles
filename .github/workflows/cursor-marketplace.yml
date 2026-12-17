@@ -44,6 +44,8 @@ jobs:
       # Validate the regenerated catalog even when the PR cannot receive bot commits.
       - run: python scripts/sync-cursor-marketplace.py
       - run: python scripts/sync-cursor-marketplace.py --check
+      - name: Verify cone sparse-checkout sources
+        run: python scripts/sync-cursor-marketplace.py --verify-sparse-checkout
 
   sync:
     if: >-
@@ -78,3 +80,5 @@ jobs:
           git commit -m 'chore: sync Cursor skills marketplace'
           git push origin "HEAD:refs/heads/$SYNC_BRANCH"
       - run: python scripts/sync-cursor-marketplace.py --check
+      - name: Verify cone sparse-checkout sources
+        run: python scripts/sync-cursor-marketplace.py --verify-sparse-checkout
