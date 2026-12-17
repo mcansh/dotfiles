@@ -94,4 +94,7 @@
       },
     },
   },
+  "instructions": [
+    "~/.agents/AGENTS.md",
+  ],
 }
