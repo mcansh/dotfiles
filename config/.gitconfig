@@ -138,6 +138,9 @@
 [pull]
 	rebase = true
 
+[checkout]
+	workers = 0
+
 [init]
 	defaultBranch = main
 
