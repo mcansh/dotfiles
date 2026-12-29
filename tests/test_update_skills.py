@@ -52,7 +52,7 @@ class SkillImportTests(unittest.TestCase):
         existing.mkdir()
         (existing / "SKILL.md").write_text("Existing local skill")
         with patch.object(updater, "run_skills", download):
-            updater.add_skills(self.repo, self.home, ["org/existing", "org/new-skill"], [])
+            updater.add_skills(self.repo, self.home, ["org/existing", "org/emil-private", "org/new-skill"], [])
             before = (self.lock.read_bytes(), self.market.read_bytes())
             updater.add_skills(self.repo, self.home, ["org/new-skill"], [])
         self.assertEqual(before, (self.lock.read_bytes(), self.market.read_bytes()))

@@ -53,6 +53,19 @@ class MarketplaceTests(unittest.TestCase):
         self.assertTrue(self.sync(check=True))
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
 
+    def test_skip_local_emil_skills_with_or_without_aliases(self):
+        self.skill("emil-design-eng", "name: emil-design-eng\ndescription: Visible")
+        private = self.skill("emil-private", "name: emil-private\ndescription: Private")
+        for use_aliases in [False, True]:
+            if use_aliases:
+                aliases = self.root / "agents/.agents/skills"
+                aliases.mkdir(parents=True)
+                for name in ["emil-design-eng", "emil-private"]:
+                    (aliases / name).symlink_to("../../skills/" + name)
+            self.sync()
+            self.assertEqual([p["name"] for p in self.catalog()["plugins"]], ["emil-design-eng"])
+            self.assertFalse((private.parent / ".cursor-plugin").exists())
+
     def test_add_edit_rename_and_remove(self):
         first = self.skill("a", "name: a\ndescription: First")
         self.sync()

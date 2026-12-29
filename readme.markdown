@@ -28,6 +28,21 @@ Run `update-skills --link` to restore the global links without fetching updates.
 It saves matching installed directories in a backup under `~/.agents/` and
 reports any conflicting local content.
 
+### Licensed AI for UI skills
+
+`./scripts/stow.sh install` with the agents package and a full `update-skills`
+run install the licensed skills for Codex, Claude, Cursor, Factory,
+and OpenCode. Grok Build reads the Claude skills by default.
+`update-all` runs the same update. Enable 1Password desktop integration for
+the CLI and save the installer token in the `credential` field of `AI for UI`.
+
+To repair existing links offline, use `update-skills --link`.
+To retry only the licensed install, run `python3 scripts/install-emil-skills.py`.
+The installer uses the token through `AIFORUI_TOKEN`. The public GitHub
+skill keeps the name `emil-design-eng`. The course version installs as
+`emil-design-eng-paid`. Git and the Cursor marketplace exclude the course
+skills and their aliases.
+
 ## Cursor skills marketplace
 
 Each managed skill is a real directory at `agents/skills/<name>/`.

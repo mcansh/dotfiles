@@ -69,12 +69,16 @@ def skill_sources(root):
     return canonical_sources(canonical)
 
 
+def private_skill(name):
+    return name.startswith("emil-") and name != "emil-design-eng"
+
+
 def canonical_sources(canonical):
     if not canonical.is_dir():
         return []
     sources = []
     directories = sorted(
-        (path for path in canonical.iterdir() if not path.name.startswith(".")),
+        (path for path in canonical.iterdir() if not path.name.startswith(".") and not private_skill(path.name)),
         key=lambda path: path.name,
     )
     for directory in directories:
@@ -94,7 +98,7 @@ def canonical_sources(canonical):
 def alias_sources(aliases, canonical):
     sources = []
     entries = sorted(
-        (path for path in aliases.iterdir() if not path.name.startswith(".")),
+        (path for path in aliases.iterdir() if not path.name.startswith(".") and not private_skill(path.name)),
         key=lambda path: path.name,
     )
     for alias in entries:
@@ -167,7 +171,7 @@ def sync(root, check=False):
     existing = {
         path.relative_to(root)
         for path in (root / CANONICAL_SKILLS).glob("*/.cursor-plugin/plugin.json")
-        if path.is_file() or path.is_symlink()
+        if not private_skill(path.parent.parent.name) and (path.is_file() or path.is_symlink())
     }
     stale = existing - expected.keys()
     changed = [path for path, content in expected.items() if not file_matches(root, path, content)]

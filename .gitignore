@@ -45,3 +45,8 @@ agents/**/skills/setup-quality-tools
 agents/**/skills/support-plan-review
 agents/**/skills/test-frontend
 agents/**/skills/test-strategy
+
+# Licensed skills stay on this machine.
+agents/**/skills/emil-*
+# The upstream GitHub version is public. The course copy uses a -paid suffix.
+!agents/**/skills/emil-design-eng

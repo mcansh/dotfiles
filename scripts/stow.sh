@@ -65,10 +65,7 @@ main() {
   fi
 
   case "${command}" in
-    install)
-      run_stow --restow
-      ;;
-    restow)
+    install|restow)
       run_stow --restow
       ;;
     adopt)
@@ -85,6 +82,10 @@ main() {
       exit 1
       ;;
   esac
+
+  if [[ "$command" == install && "$TARGET_DIR" == "$HOME" && " ${PACKAGES[*]} " == *" agents "* ]]; then
+    python3 "$DOTFILES_DIR/scripts/install-emil-skills.py"
+  fi
 }
 
 main "$@"

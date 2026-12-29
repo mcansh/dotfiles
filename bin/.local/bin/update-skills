@@ -136,7 +136,7 @@ def add_skills(repo, home, sources, names):
             if downloaded.keys() != entries.keys():
                 raise ValueError(f"Installed skills and source lock entries differ for {source}")
             for name, path in sorted(downloaded.items()):
-                if name in existing:
+                if name.startswith("emil-") or name in existing:
                     print(f"Already installed or reserved: {name}")
                     continue
                 existing.add(name)
@@ -291,6 +291,12 @@ def main():
                 link_skills(home, managed)
                 if not args.link:
                     update_skills(repo, managed, args.skills)
+                if not args.skills:
+                    installer = repo / "scripts/install-emil-skills.py"
+                    if args.link:
+                        runpy.run_path(str(installer))["link_skills"](repo, home)
+                    else:
+                        subprocess.run(["python3", installer], check=True)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"update-skills: {error}\n")
 
