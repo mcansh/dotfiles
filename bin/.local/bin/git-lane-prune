@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Preview clean Lane worktrees whose remote branches were deleted after a merge."""
+import argparse
+import filecmp
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def git(*args, cwd=None):
+    return subprocess.check_output(["git", *args], cwd=cwd).decode(errors="surrogateescape").rstrip("\n")
+
+
+def remote_heads():
+    # Query the server without updating local refs, even for a dry run.
+    lines = git("ls-remote", "--symref", "origin", "HEAD", "refs/heads/*").splitlines()
+    heads = {ref: oid for oid, ref in (line.split("\t", 1) for line in lines)}
+    trunk = next((line[5:].split("\t")[0] for line in lines if line.startswith("ref: ")), None)
+    if not trunk or trunk not in heads or git("rev-parse", trunk) != heads[trunk]:
+        sys.exit("Sync the local default branch with origin before pruning.")
+    return heads[trunk], heads
+
+
+def landed(tip, trunk):
+    base = git("merge-base", trunk, tip)
+    if base == tip:
+        return "ancestor of default branch"
+    tree = git("rev-parse", tip + "^{tree}")
+    if tree == git("rev-parse", tip + "^1^{tree}"):
+        return None  # An empty follow-up commit cannot be confirmed by a tree match.
+    raw = ["--raw", "--no-renames", "--no-abbrev", "--no-color"]
+    change = git("diff", *raw, base, tip)
+    if not change:
+        return None
+    # A squash changes commit IDs. Compare whole trees (including stacked PRs),
+    # or exact file modes and blob IDs if unrelated changes landed first.
+    history = git("log", "--first-parent", "--format=%x00%H %T", *raw, base + ".." + trunk)
+    for record in history.split("\0")[1:]:
+        header, _, delta = record.partition("\n")
+        commit, snapshot = header.split()
+        if snapshot == tree or delta.strip("\n") == change:
+            return "matches " + commit[:12]
+    return None
+
+
+def local_work(path, root):
+    admin = Path(git("rev-parse", "--absolute-git-dir", cwd=path))
+    if not (admin / "lane/id").is_file() or not (admin / "lane/id").read_text().strip():
+        return "missing Lane identity"
+    if any((admin / item).exists() for item in (
+        "locked", "rebase-apply", "rebase-merge", "MERGE_HEAD", "CHERRY_PICK_HEAD",
+        "REVERT_HEAD", "sequencer", "BISECT_START", "index.lock", "lane/pending.jsonl"
+    )):
+        return "locked, operation in progress, or pending notes"
+    if git("status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none", cwd=path):
+        return "uncommitted files"
+    ignored = git("ls-files", "--others", "--ignored", "--exclude-standard", "-z",
+                  "--", ".", ":(exclude)**/node_modules/**", ":(exclude).cloudflare/output/**",
+                  ":(exclude).coverage/**", ":(exclude)dist/**", cwd=path)
+    for name in ignored.split("\0"):
+        if not name or Path(name).name == ".DS_Store":
+            continue
+        here, original = path / name, root / name
+        if (here.is_symlink() or original.is_symlink() or not here.is_file()
+                or not original.is_file() or not filecmp.cmp(here, original, shallow=False)):
+            return f"unique ignored file {name!r}"
+    return None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        "Run from the main checkout after syncing origin. Requires a matching origin upstream. "
+        "Checks ignored files except node_modules, root dist, .coverage, .cloudflare/output and .DS_Store. "
+        "Never deletes remote branches."))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true", help="remove verified worktrees and local branches")
+    mode.add_argument("--dry-run", action="store_true", help="preview only (default)")
+    parser.add_argument("names", nargs="*", help="restrict to these Lane names")
+    args = parser.parse_args()
+    root = Path(git("rev-parse", "--show-toplevel")).resolve()
+    os.chdir(root)
+    primary = git("worktree", "list", "--porcelain", "-z").split("\0")[0]
+    if primary != "worktree " + str(root):
+        sys.exit("Run git lane-prune from the main checkout.")
+    lanes = json.loads(subprocess.check_output(["lane", "ls", "--json"]))
+    unknown = set(args.names) - {lane["name"] for lane in lanes}
+    if unknown:
+        sys.exit("Unknown lanes: " + ", ".join(sorted(unknown)))
+    trunk, heads = remote_heads()
+    for lane in lanes:
+        name = lane["name"]
+        if args.names and name not in args.names:
+            continue
+        path = Path(lane["path"])
+        ref = "refs/heads/" + name
+        if (name != lane["branch"] or name.startswith("-") or not path.is_absolute()
+                or path.resolve() != root / ".lane/trees" / name
+                or not path.is_dir() or git("symbolic-ref", "HEAD", cwd=path) != ref):
+            print(f"keep {name}: worktree identity mismatch")
+            continue
+        upstream = git("for-each-ref", "--format=%(upstream)", ref)
+        if upstream != "refs/remotes/origin/" + name or ref in heads:
+            print(f"keep {name}: no retired matching upstream")
+            continue
+        if lane["pending_notes"] or lane["dirty"]:
+            print(f"keep {name}: uncommitted work or pending notes")
+            continue
+        tip = git("rev-parse", ref)
+        evidence = landed(tip, trunk)
+        if not evidence:
+            print(f"keep {name}: merge not confirmed")
+            continue
+        reason = local_work(path, root)
+        if reason:
+            print(f"keep {name}: {reason}")
+            continue
+        if not args.apply:
+            print(f"would remove {name}: {evidence}")
+            continue
+        if git("rev-parse", "HEAD", cwd=path) != tip or git("symbolic-ref", "HEAD", cwd=path) != ref:
+            sys.exit(f"{name} changed during verification")
+        # Keep Git's own dirty-worktree and lock checks active, even after our checks.
+        git("worktree", "remove", str(path))
+        if git("rev-parse", ref) != tip:
+            sys.exit(f"kept {name}: branch changed during removal")
+        # Git -d cannot recognize a squash. Print the original tip for recovery.
+        print(f"original tip of {name}: {tip}", flush=True)
+        git("branch", "-D", "--", name)
+        print(f"removed {name}: {evidence}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        sys.exit(str(error))
