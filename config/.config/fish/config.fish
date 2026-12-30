@@ -186,5 +186,4 @@ if test -r "$HOME/.config/op/plugins.sh"
 end
 # <<< uwm glab installer <<<
 
-# An unchanged PATH is a successful config reload.
-return 0
+opencode service --completions fish | source
