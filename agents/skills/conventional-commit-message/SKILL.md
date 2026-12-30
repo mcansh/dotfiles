@@ -1,13 +1,13 @@
 ---
 name: conventional-commit-message
-description: Draft Conventional Commit messages. Use when the user asks for help writing a commit message, provides a change summary, asks how to describe current changes, or wants a git commit subject/body.
+description: Create logical commits and draft Conventional Commit messages. Use when the user asks to commit changes, says "commit", provides a change summary, or asks for a commit subject or body.
 ---
 
 # Conventional Commit Message
 
 ## Goal
 
-Turn a change summary or git diff into a concise Conventional Commit message that is accurate, reviewable, and ready to paste into `git commit`.
+Group changes into independently reviewable commits and write a concise Conventional Commit message for each.
 
 ## Workflow
 
@@ -17,9 +17,10 @@ Turn a change summary or git diff into a concise Conventional Commit message tha
    - Prefer staged changes with `git diff --staged` when the user says "commit message" and staged changes exist.
    - Use `git diff` for unstaged changes only when nothing is staged or the user explicitly asks for all current changes.
 
-2. Determine whether the changes are one commit or several.
-   - If the work mixes unrelated concerns, propose separate commit messages.
-   - Keep one message only when the changes form one logical unit.
+2. Split independent changes into logical commits by default.
+   - A plain "commit" authorizes multiple commits within the requested scope. Honor explicit grouping instructions, including requests for a single commit.
+   - Group changes by purpose, even when staged together. Keep each change with its tests and any fixes required to keep that commit working.
+   - Review each staged diff before committing. Preserve unrelated staged and unstaged work.
 
 3. Choose the Conventional Commit type.
    - `feat`: user-facing feature or capability
@@ -46,11 +47,9 @@ Turn a change summary or git diff into a concise Conventional Commit message tha
    - For breaking changes, add `!` after the type or scope and include a `BREAKING CHANGE:` footer.
    - Include issue footers only when the user or repo context provides an issue key.
 
-5. Present the result.
-   - Put the recommended message in a fenced `text` code block.
-   - If confidence is low, state the assumption in one short sentence before committing and ask the user to confirm.
-   - If changes should be split, list each proposed commit separately.
-   - Sign the commit with `git commit --signoff`.
+5. Follow the requested action.
+   - For a message request, show each proposed message in its own fenced `text` block and leave Git unchanged.
+   - For a commit request, create each commit with `git commit --signoff` and report its short hash and subject.
 
 ## Output Patterns
 
@@ -69,7 +68,7 @@ feat(settings): add notification preferences
 ```
 
 ```text
-test(settings): cover notification preference updates
+fix(auth): clear expired sessions on sign-out
 ```
 
 Breaking change:
