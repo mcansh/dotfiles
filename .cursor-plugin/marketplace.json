@@ -488,6 +488,11 @@
       "source": "agents/skills/gestures"
     },
     {
+      "name": "gh-pr-artifact",
+      "description": "Publish, edit, restore, view, list, or delete generic Markdown and embedded HTML pull request artifacts using the gh-pr-artifact GitHub CLI extension, optionally uploading local screenshots, images, or videos for Markdown artifacts. Use for managing PR reports, visual comparisons, or recordings, not Actions workflow artifacts, PR comments, or PR descriptions.",
+      "source": "agents/skills/gh-pr-artifact"
+    },
+    {
       "name": "gh-stack",
       "description": "Manage stacked branches and pull requests with the gh-stack GitHub CLI extension. Use when the user wants to create, push, rebase, sync, navigate, or view stacks of dependent PRs. Triggers on tasks involving stacked diffs, dependent pull requests, branch chains, or incremental code review workflows.",
       "source": "agents/skills/gh-stack"
