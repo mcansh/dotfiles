@@ -398,6 +398,11 @@
       "source": "agents/skills/durable-objects"
     },
     {
+      "name": "ea",
+      "description": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.",
+      "source": "agents/skills/ea"
+    },
+    {
       "name": "edit-article",
       "description": "Edit and improve articles by restructuring sections, improving clarity, and tightening prose. Use when user wants to edit, revise, or improve an article draft.",
       "source": "agents/skills/edit-article"
@@ -1151,6 +1156,11 @@
       "name": "ui-markup-from-image",
       "description": "Convert screenshots, Figma exports, mockups, or wireframes into semantic unstyled markup.",
       "source": "agents/skills/ui-markup-from-image"
+    },
+    {
+      "name": "ui-research",
+      "description": "Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agent. Use when the user asks to research a component, pattern, flow, or interaction, asks \"how do the best apps do this?\", wants references, prior art, or inspiration before designing, or asks for UI research to hand off. Not for research unrelated to interfaces. For building several versions to compare use prototype; for naming an effect use animation-vocabulary.",
+      "source": "agents/skills/ui-research"
     },
     {
       "name": "ultracave",

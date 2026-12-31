@@ -2007,6 +2007,26 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-pr-artifact.git",
       "updatedAt": "2026-12-30T14:31:18.395Z"
+    },
+    "ui-research": {
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "installedAt": "2026-12-31T21:04:53.492Z",
+      "skillFolderHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
+      "skillPath": "skills/ui-research/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "updatedAt": "2026-12-31T21:04:53.492Z"
+    },
+    "ea": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "installedAt": "2026-12-31T21:05:15.582Z",
+      "skillFolderHash": "ca8c051cb179efc66d625c90d5717b2c6366b36ec4b4426496adb3b104e93ed9",
+      "skillPath": "skills/in-progress/ea/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-31T21:05:15.582Z"
     }
   },
   "version": 3
