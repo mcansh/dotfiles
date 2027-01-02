@@ -328,6 +328,11 @@
       "source": "agents/skills/crispctl"
     },
     {
+      "name": "database-deslop",
+      "description": "Use before writing, reviewing, or refactoring SQL schemas, migrations, queries, or the TypeScript ORM and driver code around them, on Postgres, MySQL, or SQLite, even for a single-table change. Audits a codebase or PR diff for weak data models, unsafe migrations, missing transactions and races, unauthorized or cross-tenant access, unsafe retries and queues, round trips that grow with data size, lossy driver decoding, and dev databases that don't match production. Not for MongoDB, DynamoDB, or other document stores, warehouse tuning, or hosting setup.",
+      "source": "agents/skills/database-deslop"
+    },
+    {
       "name": "debugging-and-error-recovery",
       "description": "Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error. Use when you need to figure out what broke and why — a systematic approach to finding and fixing the root cause rather than guessing. Use when asked what broke, why a test started failing, or why code throws, even when the diff, the function, or the stack trace is pasted inline and the cause looks obvious from reading it, so that the cause is named, the fix is minimal, and the reply says how to confirm it.",
       "source": "agents/skills/debugging-and-error-recovery"

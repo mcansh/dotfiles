@@ -1,0 +1,4 @@
+{
+  "name": "database-deslop",
+  "description": "Use before writing, reviewing, or refactoring SQL schemas, migrations, queries, or the TypeScript ORM and driver code around them, on Postgres, MySQL, or SQLite, even for a single-table change. Audits a codebase or PR diff for weak data models, unsafe migrations, missing transactions and races, unauthorized or cross-tenant access, unsafe retries and queues, round trips that grow with data size, lossy driver decoding, and dev databases that don't match production. Not for MongoDB, DynamoDB, or other document stores, warehouse tuning, or hosting setup."
+}
