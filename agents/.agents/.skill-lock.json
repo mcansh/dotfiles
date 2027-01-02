@@ -524,6 +524,16 @@
       "sourceUrl": "https://github.com/addyosmani/agent-skills.git",
       "updatedAt": "2026-12-03T17:38:47.009Z"
     },
+    "database-deslop": {
+      "commit": "d79d5ceb0a00e710ef14632f2f11011355267879",
+      "installedAt": "2027-01-02T16:15:49.036Z",
+      "skillFolderHash": "55087f653dca52d9fffea9df980d8cf378df810f88a5203a780fa8b266bd3c2b",
+      "skillPath": "skills/database-deslop/SKILL.md",
+      "source": "reylosql/database-deslop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/reylosql/database-deslop.git",
+      "updatedAt": "2027-01-02T16:15:49.036Z"
+    },
     "debugging-and-error-recovery": {
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "installedAt": "2026-07-08T13:31:17.457Z",
